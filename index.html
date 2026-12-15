@@ -477,8 +477,11 @@ function codigo(){let c=null;try{c=localStorage.getItem('az-cat-cod')}catch(e){}
 function novoCodigo(){const d=new Date();return 'AZ'+(''+d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
 function mensagem(){
  const {sub,pix}=totais(),prazo=temExc()?CFG.prazoExc:CFG.prazoCat,cod=codigo();
+ const FOLHA_G=12.7,CAIXA_G=100,FOL={P0049:5,P0048:5,P0052:5,P0061:2,P0015:2,P0014:1,P0013:1,P0012:1,P0051:2,P0053:2,P0050:2,P0038:0.5,P0001:1,P0004:1,P0010:1,P0002:1,P0003:1,P0005:1,P0055:2.5,P0027:1,P0025:0.25,P0056:1/6},EXTRA_G={P0038:5};
+ const pesoPed=()=>{let g=CAIXA_G,falta=[];C.forEach(i=>{if(FOL[i.c]!=null)g+=i.q*(FOL[i.c]*FOLHA_G+(EXTRA_G[i.c]||0));else falta.push(i.n)});return{kg:Math.ceil(g/10)/100,falta}};
  const ent={retirada:'Retirada no ateliê (grátis)',uber:'Uber/motoboy por conta da cliente',envio:'Envio: cotar frete para o CEP '+(F.cep||'(informar)')}[F.entrega];
  const l=['Olá! Quero fechar este pedido do catálogo AZ.','','Pedido '+cod,...C.map(i=>`• ${prodDe(i.c)?.ni||i.n} · ${temaDe(i.t)?.n||''} · ${(p=>p?qtdTxt(p,i.q):i.q+' '+i.u)(prodDe(i.c))}${i.exc?' · ARTE EXCLUSIVA':''} · ${R(i.v)}`),'',
+  ...(F.entrega==='envio'?(p=>['Peso estimado para o frete: '+p.kg.toFixed(2).replace('.',',')+' kg (papel + 100 g de caixa)'+(p.falta.length?' + pesar: '+p.falta.join(', '):'')])(pesoPed()):[]),
   'Nome: '+(F.nome||'(sem nome)'),'Idade: '+(F.idade||'(sem idade)'),'Cliente: '+(F.cliente||''),'Entrega: '+ent,
   'Pagamento: '+(F.pag==='pix'?(F.entrega==='envio'?`Pix depois do frete (produtos ${R(sub)}; com ${CFG.pixPct}% off: ${R(pix)})`:`Pix de ${R(pix)} pelo catálogo (com ${CFG.pixPct}% off) · segue o comprovante`):`Cartão (${R(sub)}${sub>=CFG.parcelaMin?', até 2x':''})`),
   'Prazo: até '+dataBR(diasUteis(prazo))+' ('+prazo+' dias úteis após o pagamento)'];
