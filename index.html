@@ -305,6 +305,14 @@ function blocoFaq(){return `<h2 class="sec-t" style="margin-top:32px">Dúvidas f
 const VIDS={milk:'Caixa Milk',bala:'Caixa Bala',piramide:'Caixa Pirâmide',canudo:'Caixa Canudo',love:'Caixa Love',maletinha:'Maletinha Redonda',surpresa:'Caixa Surpresinha',sushi:'Caixa Sushi',cubo:'Caixa Cubo',cenario:'Caixa Cubo Cenário',sextavada:'Caixa Sextavada',kitsurpresa:'Kit Surpresinha + Boca de Palhaço',nuvem:'Sacola Nuvem',vertical:'Sacolinha Vertical P',bocap:'Sacola Boca de Palhaço P',a3:'Sacola A3'};
 const VIDP={P0010:['love'],P0004:['surpresa'],P0025:['bis'],P0056:['aplique'],P0055:['cachepo'],P0061:['love','surpresa'],P0051:['love'],P0053:['surpresa'],P0050:['surpresa']};
 const botoesVid=c=>'';const _bv=c=>(VIDP[c]||[]).map(v=>`<button class="vid-b" data-vid="${v}">▶ Ver ${esc(VIDS[v])} em vídeo</button>`).join('');
+const MONT=[['WKV57iczPZY','Caixa Milk','3:55'],['gtAL3lU6mdE','Caixa Pirâmide','2:18'],['CxvYCD2Xr48','Caixa Canudo','2:45'],['gw9Z8lnNSJk','Caixa Surpresinha','2:08'],['amKjVbXlnI0','Caixa Love','2:07'],['Q6xOnK5wXws','Sacolinha Vertical P','2:56'],['R9NZ3ludE8E','Sacola Boca de Palhaço com trava','2:36'],['gmxaeY86lDg','Centro de mesa Cachepô G','5:54']];
+function telaMontar(){return `<div class="trilha"><button data-ir="inicio">Início</button>›<span>Como montar</span></div>
+ <h2 class="sec-t">Como montar a sua lembrancinha</h2><p class="sec-s">As peças chegam planas, prontinhas para montar. Toque na sua peça e assista ao passo a passo. É rapidinho!</p>
+ <div class="pecas">${MONT.map(([id,n,d])=>`<a class="peca vidcard" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${id}"><span class="play"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><i>▶</i></span><b>${esc(n)}</b><small>${d} min</small></a>`).join('')}</div>
+ <p class="sec-s" style="margin-top:18px">Não achou a sua peça? Os outros vídeos estão chegando. Veja o canal completo ou chame a gente no WhatsApp que a gente te ajuda.</p>
+ <a class="final" style="display:block;text-align:center;text-decoration:none;margin-bottom:10px" target="_blank" rel="noopener" href="https://www.youtube.com/@zumzumpaper">Ver todos os vídeos no YouTube</a>
+ <a class="add" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/${CFG.whats}?text=${encodeURIComponent('Oi! Recebi meu pedido e preciso de ajuda para montar.')}">Pedir ajuda no WhatsApp</a>
+ <button class="vidhome" data-setor="festa" style="margin-top:22px"><span class="ico">🎉</span><span><b>Gostou? Faça a sua próxima festa com a gente</b><small>Veja os temas e kits</small></span></button>`}
 function telaVideos(){return `<div class="trilha"><button data-ir="inicio">Início</button>›<span>O que cabe</span></div>
  <h2 class="sec-t">O que cabe na minha lembrancinha?</h2><p class="sec-s">A gente enche cada peça com docinhos de verdade, para você ver quanto cabe. Toque na peça e assista.</p>
  <div class="pecas">${Object.entries(VIDS).map(([k,n])=>`<button class="peca vidcard" data-vid="${k}"><span class="play"><img src="v/${k}.jpg" alt="" loading="lazy"><i>▶</i></span><b>${esc(n)}</b></button>`).join('')}</div>`}
@@ -313,7 +321,8 @@ function telaInicio(){
  S.oc=null;S.tema=null;
  return `<h2 class="sec-t">O que você procura?</h2><p class="sec-s">Comece por aqui: toque na linha de produtos.</p>
  <div class="linhas">${SETORES.map(s=>`<button class="linha-b${s.img?' com-foto':''}" data-setor="${s.id}" style="--c:${s.c}${s.img?`;--f:url(${s.img})`:''}">${s.img?'':`<span class="e">${s.e}</span>`}<b>${esc(s.n)}</b><small>${s.on||s.vit?'Aberto agora':'Em breve'}</small></button>`).join('')}</div>
- <button class="vidhome" data-ir="videos"><span class="ico">▶</span><span><b>O que cabe na minha lembrancinha?</b><small>Clique aqui e assista aos vídeos</small></span></button>${blocoFaq()}`}
+ <button class="vidhome" data-ir="videos"><span class="ico">▶</span><span><b>O que cabe na minha lembrancinha?</b><small>Clique aqui e assista aos vídeos</small></span></button>
+ <button class="vidhome" data-ir="montar" style="margin-top:10px"><span class="ico">🛠️</span><span><b>Como montar meu kit?</b><small>Aulas de montagem passo a passo</small></span></button>${blocoFaq()}`}
 function telaFesta(){
  S.oc=null;S.tema=null;
  return `<div class="trilha"><button data-ir="inicio">Início</button>›<span>Festa</span></div>
@@ -384,6 +393,7 @@ function rota(){
  else if(h.startsWith('oc-')&&OCAS.find(o=>o.id===h.slice(3)))html=telaOcasiao(h.slice(3));
  else if(h==='videos')html=telaVideos();
  else if(h==='festa')html=telaFesta();
+ else if(h==='montar')html=telaMontar();
  else if(h.startsWith('grupo-')&&GRUPOS.find(x=>x.id===h.slice(6)))html=telaGrupo(h.slice(6));
  else if(h.startsWith('peca-')&&prodDe(h.slice(5)))html=telaPeca(h.slice(5));
  else if(h.startsWith('setor-')&&SETORES.find(x=>x.id===h.slice(6)&&(!x.on||x.vit)))html=telaSetor(h.slice(6));
