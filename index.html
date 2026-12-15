@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catálogo AZ Criativa</title>
+<meta name="claude:search" content="Catálogo de venda direta da AZ Criativa Papel e Festa: a cliente escolhe a festa, o tema e as peças de papelaria personalizada, monta o carrinho com desconto por quantidade e no Pix e fecha o pedido pelo WhatsApp. Vitrine mobile em lilás, ameixa e dourado, como uma loja virtual de lembrancinhas.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:light-dark(#FFF6FA,#FFF6FA);--card:light-dark(#FFFFFF,#FFFFFF);--ink:light-dark(#2B1530,#F3E9F5);--soft:light-dark(#6E4A6A,#C9B3CC);--plum:light-dark(#5B1B4A,#E7B8D7);--mag:#C2407F;--gold:#C9A24B;--line:light-dark(#DCC8E0,#4A3550);--ok:#1A7A64}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;margin:0;color:var(--plum)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.busca{width:100%;padding:14px 18px;border-radius:999px;border:1.5px solid var(--line);font-size:16px;margin:0 0 16px;background:var(--card)}
+.tema.foto img,.cabtema.foto img{border-radius:18px}
+.tema[hidden]{display:none}
+.nofesta .hero{display:none}
+.abas{border-top:1px solid var(--line)}
+.top .abas .wrap{height:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px 12px}
+.abas button{border:0;background:var(--c);color:#fff;border-radius:14px;padding:6px 2px;font-weight:800;font-size:13px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;opacity:.72;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.abas button .e{font-size:18px}
+.abas button i{font-style:normal;font-weight:600;font-size:10px;opacity:.9}
+.abas button[aria-current=true]{opacity:1;outline:3px solid var(--c);outline-offset:2px}
+.linhas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.linha-b{border:0;background:var(--c);color:#fff;border-radius:22px;padding:18px 14px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:120px;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.linha-b.com-foto{background:linear-gradient(to top,var(--c) 22%,transparent 55%),var(--f) center/cover;justify-content:flex-end;min-height:150px}
+.linha-b .e{font-size:30px}
+.linha-b b{font-family:Fraunces,serif;font-size:19px;line-height:1.1;color:#fff}
+.linha-b small{font-weight:700;font-size:12px;background:rgba(255,255,255,.25);border-radius:999px;padding:3px 10px;align-self:flex-start}
+.embreve{border:2px solid var(--c);border-radius:22px;padding:22px;background:var(--card)}
+.embreve .sec-t{color:var(--c)}
+.tag-breve{display:inline-block;background:var(--c);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:13px}
+.pfotos{position:relative;display:flex;gap:8px;overflow-x:auto;margin:-4px -4px 10px;scroll-snap-type:x mandatory}
+.pfotos img{flex:0 0 100%;aspect-ratio:1;object-fit:cover;border-radius:16px;scroll-snap-align:start}
+.pex{position:absolute;left:10px;bottom:10px;background:#fffd;color:#7A1E5C;font-size:11px;font-weight:700;border-radius:999px;padding:3px 10px}
+.pecas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.peca{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:10px;text-align:left;display:flex;flex-direction:column;gap:4px}
+.peca img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;margin-bottom:4px}
+.peca b{font-family:Fraunces,serif;color:var(--plum);font-size:16px;line-height:1.15}
+.peca small{color:var(--soft);font-size:12px}
+.peca i{font-style:normal;color:#C2407F;font-weight:700;font-size:13px}
+.peca .semfoto{aspect-ratio:1;display:grid;place-items:center;background:#F5E6F0;border-radius:14px;color:var(--soft);font-size:12px}
+.grupo-b{background:var(--c);border:0}
+.grupo-b b{color:#fff}.grupo-b small{color:#fffc}
+.prod.foco{box-shadow:0 0 0 3px #C2407F}
+.zoom{position:fixed;inset:0;z-index:99;background:rgba(30,10,25,.92);display:flex;flex-direction:column}
+.zoom .zfotos{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+.zoom .zfotos img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center}
+.zoom button{position:absolute;top:14px;right:14px;background:#fff;color:#7A1E5C;border:0;border-radius:999px;font-weight:800;padding:10px 16px;font-size:15px}
+.zoom p{color:#fff;text-align:center;margin:0 0 18px;font-size:13px}
+.pfotos img{cursor:zoom-in}
+.tema.chip{min-height:64px;justify-content:center;background:#fff;border:1.5px solid #C2407F;border-radius:16px}
+.tema.chip b{color:#7A1E5C}
+.devs{display:grid;gap:16px}.fcont{margin:-4px 0 8px;font-size:13px;font-weight:700;color:var(--mag)}.ttag{display:inline-block;background:#F3E6FA;color:#6B2D8F;border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:800;margin-bottom:6px}.tipos{background:#fff;border:2px solid #E6D2F2;border-radius:18px;padding:12px 14px;margin:10px 0 16px;display:grid;gap:6px}.tipos p{margin:0;font-size:14px;color:var(--soft)}.tipos b{color:#6B2D8F}@media(min-width:700px){.devs{grid-template-columns:1fr 1fr}}
+.escada .cada{display:block;font-size:11px;color:var(--soft);margin-bottom:2px}
+.pagpix{margin-top:16px;padding:16px;border-radius:20px;background:#F6EEFB;border:1.5px solid #9B6BC4;text-align:center}
+.pagpix h3{color:#5E2A84;margin-bottom:6px}
+.pagpix .qr{width:210px;margin:10px auto;background:#fff;border-radius:12px;padding:6px}
+.pagpix .qr svg{width:100%;height:auto;display:block}
+.pagpix .mini{font-size:13px;color:var(--soft);margin:8px 0}
+.tema.mais:not(.buscando){display:none}
+.vermais{display:block;margin:16px auto 0;padding:14px 22px;border-radius:999px;border:2px solid #7A3E9D;background:#fff;color:#5E2A84;font-weight:800;font-size:15px}
+.faq details{background:#fff;border:1.5px solid #E6D6F0;border-radius:16px;margin-bottom:10px;padding:0 16px}
+.faq summary{list-style:none;cursor:pointer;padding:14px 0;font-weight:800;color:#5E2A84;display:flex;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';font-size:20px;line-height:1;color:#C2407F}
+.faq details[open] summary::after{content:'–'}
+.faq p{margin:0 0 14px;color:var(--ink);line-height:1.5}
+.vid-b{display:block;width:100%;margin:-2px 0 10px;padding:10px;border-radius:14px;border:1.5px dashed #9B6BC4;background:#F6EEFB;color:#5E2A84;font-weight:800;font-size:14px}
+.play{position:relative;display:block}.play i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:34px;color:#fff;text-shadow:0 2px 10px #0008}
+.vidcard img{aspect-ratio:9/16!important;object-fit:cover}
+.vidhome{display:flex;gap:14px;align-items:center;width:100%;margin-top:22px;padding:12px;border-radius:22px;border:0;background:linear-gradient(120deg,#5E2A84,#9B6BC4);color:#fff;text-align:left}
+.vidhome .ico{flex:0 0 58px;height:58px;border-radius:50%;background:#fff;color:#5E2A84;display:grid;place-items:center;font-size:24px;padding-left:4px;box-shadow:0 4px 12px #0003}
+.vidhome b{display:block;font-family:Fraunces,serif;font-size:19px;line-height:1.15}.vidhome small{opacity:.9}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.top img{height:44px;width:auto}
+.top b{font-family:Fraunces,serif;color:var(--plum);font-size:18px;line-height:1.1}
+.top small{display:block;color:var(--soft);font:500 12px Inter,sans-serif}
+.cartbtn{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--mag);color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:700;min-height:44px}
+.cartbtn span{background:#fff;color:var(--mag);border-radius:999px;padding:0 8px;font-size:13px}
+.voltar{border:0;background:none;color:var(--mag);font-weight:700;padding:10px 0;min-height:44px}
+</style>
+<header class="top"><div class="wrap">
+<img src="img/logo.png" alt="AZ Criativa Papel e Festa">
+<div><b>AZ Criativa</b><small>Papel &amp; Festa · catálogo</small></div>
+<button class="cartbtn" id="abrirCarrinho" aria-label="Ver carrinho">Carrinho <span id="qtdCarrinho">0</span></button>
+</div><nav class="abas" id="abas" aria-label="Linhas de produto"></nav></header>
+
+<style>
+.hero{background:#FFD9EA;color:var(--plum);padding:28px 0 34px;position:relative;overflow:hidden}
+:root[data-theme=dark] .hero,.hero{background:linear-gradient(120deg,#FFD9EA,#F1E1FF 60%,#FFF1D6)}
+.hero h1{color:#7A1E5C;font-size:clamp(32px,7vw,50px)}
+.hero p{color:#5B3A52;max-width:560px;margin:10px 0 0}
+.hero .gold{color:#C2407F}
+.selos{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.selos span{background:#fff;color:#7A1E5C;border:1.5px solid #C2407F;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.vista{padding-top:22px;padding-bottom:120px}
+.sec-t{font-size:clamp(24px,5vw,34px);margin:6px 0 4px}
+.sec-s{color:var(--soft);margin:0 0 16px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.opc{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:16px 14px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:118px;transition:transform .15s,border-color .15s}
+.opc:hover{transform:translateY(-2px);border-color:var(--mag)}
+.opc b{font-family:Fraunces,serif;font-size:19px;color:var(--plum);line-height:1.1}
+.opc small{color:var(--soft);font-size:13px}
+.opc .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800}
+.opc.off{opacity:.55}
+.opc.ideia{background:linear-gradient(135deg,#F7E6C4,#F3D1E2);border-color:#E2C38A}
+
+.temas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.tema{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.tema:hover{border-color:var(--mag)}
+.tema img{width:112px;height:112px;object-fit:cover;border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 2px var(--gold)}
+.tema b{font-family:Fraunces,serif;color:var(--plum);font-size:17px;line-height:1.15}
+.tema small{color:var(--soft);font-size:12px}
+.trilha{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--soft);font-size:13px;margin-bottom:6px}
+.trilha button{border:0;background:none;color:var(--mag);font-weight:700;padding:6px 0;min-height:36px}
+.trilha button:first-child{background:var(--mag);color:#fff;border-radius:999px;padding:8px 18px;min-height:42px;font-size:15px;box-shadow:0 3px 10px rgba(194,64,127,.25)}
+.trilha button:first-child::before{content:'← '}
+.subs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.subs a{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;background:var(--c);color:#fff;border-radius:18px;padding:14px 6px;font-weight:700;font-size:14px;text-align:center}
+.subs a .e{font-size:26px}
+</style>
+<section class="hero"><div class="wrap">
+<h1>Qual é a sua <span class="gold">festa</span>?</h1>
+<p>Escolha a ocasião, o tema e as peças. A arte já está pronta: você só manda o nome e a idade, e a gente produz rapidinho.</p>
+<div class="selos"><span>Arte de catálogo em até 3 dias úteis</span><span>5% off pagando no Pix</span><span>2x sem juros acima de R$ 100</span></div>
+</div></section>
+
+<main class="wrap vista" id="vista"></main>
+
+<style>
+.prod{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:10px}
+.prod h3{font-size:19px}
+.prod .desc{color:var(--soft);font-size:13px;margin:0}
+.escada{display:flex;flex-wrap:wrap;gap:6px}
+.escada button{border:1.5px solid var(--line);background:transparent;border-radius:12px;padding:8px 10px;min-height:44px;text-align:left;font-size:13px;line-height:1.2}
+.escada button b{display:block;font-size:14px;color:var(--ink)}
+.escada button i{font-style:normal;color:var(--ok);font-weight:700;font-size:11px}
+.escada button[aria-pressed=true]{border-color:var(--mag);background:color-mix(in srgb,var(--mag) 12%,transparent)}
+.linha{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+.preco{font-family:Fraunces,serif;font-size:24px;color:var(--plum)}
+.preco small{font:500 12px Inter,sans-serif;color:var(--soft);display:block}
+.add{background:var(--mag);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;min-height:44px}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--soft)}
+.chk input{width:20px;height:20px;accent-color:var(--mag);flex:none;margin-top:1px}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.grupo-t{font-size:20px;margin:22px 0 10px}
+.cabtema{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.cabtema img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 0 2px var(--gold)}
+</style>
+
+<style>
+.gaveta{position:fixed;inset:0;z-index:50;display:none}
+.gaveta.on{display:block}
+.gaveta .fundo{position:absolute;inset:0;background:#1a0b1a80}
+.gaveta .painel{position:absolute;right:0;top:0;bottom:0;width:min(460px,100%);background:var(--bg);overflow:auto;padding:18px 16px 40px;box-shadow:-10px 0 40px #0005}
+.gaveta h2{font-size:26px}
+.fechar{float:right;border:0;background:var(--card);border-radius:999px;width:44px;height:44px;font-size:20px}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.item b{font-weight:700}
+.item small{color:var(--soft)}
+.item button{border:0;background:none;color:#B91C1C;font-weight:600;padding:4px 0;justify-self:end;min-height:36px}
+.bloco{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-top:14px;display:grid;gap:10px}
+.bloco h3{font-size:18px}
+.campo{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--soft)}
+.campo input,.campo textarea{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:11px 12px;font-size:16px;font-weight:500;color:var(--ink)}
+.opcoes{display:grid;gap:8px}
+.opcoes label{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;cursor:pointer}
+.opcoes label:has(input:checked){border-color:var(--mag);background:color-mix(in srgb,var(--mag) 10%,transparent)}
+.opcoes input{accent-color:var(--mag);width:18px;height:18px;margin-top:2px;flex:none}
+.opcoes small{display:block;color:var(--soft)}
+.tot{display:grid;gap:4px;font-size:14px}
+.tot div{display:flex;justify-content:space-between}
+.tot .g{font-family:Fraunces,serif;font-size:24px;color:var(--plum)}
+.tot .pix{color:var(--ok);font-weight:700}
+.aviso{border-radius:12px;padding:10px 12px;font-size:13px;background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--ink)}
+.final{width:100%;background:#1A7A64;color:#fff;border:0;border-radius:999px;padding:15px;font-weight:800;font-size:17px;min-height:52px}
+.sec2{width:100%;background:transparent;color:var(--mag);border:1.5px solid var(--mag);border-radius:999px;padding:12px;font-weight:700;min-height:48px}
+.vazio{color:var(--soft);padding:30px 0;text-align:center}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--plum);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:700;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.amostra{font-size:12px;color:var(--soft);margin-top:24px}
+</style>
+<div class="gaveta" id="gaveta"><div class="fundo" data-fechar></div><div class="painel" role="dialog" aria-label="Carrinho">
+<button class="fechar" data-fechar aria-label="Fechar">×</button>
+<h2>Seu pedido</h2>
+<div id="corpoCarrinho"></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+</script>
+<script>
+{
+const CFG={whats:'5511984561429',pixPct:5,parcelaMin:100,prazoCat:3,prazoExc:7};
+const OCAS=[
+ {id:'aniversario',n:'Aniversário',s:'Festa completa de lembrancinhas',c:'#C2407F'},
+ {id:'mesversario',n:'Mêsversário',s:'Para comemorar cada mês',c:'#B83A75'},
+ {id:'cha',n:'Chá de bebê e revelação',s:'Delicado do jeitinho certo',c:'#CC5A8B'},
+ {id:'batizado',n:'Batizado',s:'Cordeirinho e temas suaves',c:'#DD7FA4'},
+ {id:'ideia',n:'Casamento e empresas',s:'Traga a sua ideia, montamos com você',c:'#5B1B4A',ideia:1}];
+const SETORES=[{id:'festa',n:'Kits de festa',a:'Festa',e:'🎉',img:'img/safari-rosa-capa.jpg',c:'#6B2D8F',s:'Caixinhas, sacolas e centro de mesa',on:1},
+ {id:'devocional',n:'Devocionais e agendas',a:'Devocional',e:'📖',c:'#8A4FB0',s:'Aberto agora',vit:1,img:'img/d/curadas.jpg',d:'Devocionais, agendas e planners com capa personalizada, encadernados aqui no ateliê.'},
+ {id:'escola',n:'Escolar',a:'Escolar',e:'🎒',c:'#A774C9',s:'Em breve no catálogo',d:'Etiquetas escolares, transfer para roupa e agendas com o nome da criança.'},
+ {id:'adesivos',n:'Adesivos',a:'Adesivos',e:'✨',c:'#D0679C',s:'Em breve no catálogo',d:'Adesivos personalizados. Faz bolo de pote, doces ou artesanato? Temos rótulos com o nome da sua loja. Escolha o tipo:',sub:[['🎒','Escolar','etiquetas com o nome da criança'],['🎉','Festa','para lembrancinhas do seu tema'],['🏷️','Comercial','rótulos com o nome da sua loja']]}];
+const TEMAS=[
+ {id:'safari-rosa',n:'Safari Baby Rosa',o:['cha','mesversario','aniversario'],img:'img/safari-rosa.jpg',f:1},
+ {id:'cordeirinho-menina',n:'Cordeirinho Menina',o:['batizado','cha','mesversario','aniversario']},
+ {id:'cordeirinho-menino',n:'Cordeirinho Menino',o:['batizado','cha','mesversario','aniversario']},
+ {id:'bosque-bege',n:'Bosque Encantado',o:['cha','mesversario','aniversario']},
+ {id:'fundo-do-mar',n:'Fundo do Mar',o:['mesversario','aniversario','cha']},
+ {id:'construtor',n:'Pequeno Construtor',o:['aniversario','mesversario']},
+ {id:'trator',n:'Trator',o:['aniversario','mesversario']},
+ {id:'pool-menina',n:'Pool Party Menina',o:['aniversario']},
+ {id:'pool-menino',n:'Pool Party Menino',o:['aniversario']},
+ {id:'futebol',n:'Futebol',o:['aniversario']}];
+/* preços = preço real da Shopee na planilha AZ (PRECOS_ESCADA); un = unidades por opção */
+const P=[
+ {g:'Kits de caixinhas',c:'P0049',n:'Kit Encanto',ni:'Kit Caixinhas 2',pk:5,cada:'caixinha',d:'Vem com 5 modelos de caixinha: Milk, Pirâmide, Canudo, Love e Maletinha',u:'kits',e:[[4,26.39],[6,37.69],[8,44.89]]},
+ {g:'Kits de caixinhas',c:'P0048',n:'Kit Docinho',ni:'Kit Caixinhas 1',pk:5,cada:'caixinha',d:'Vem com 5 modelos de caixinha: Milk, Bala, Surpresa, Maletinha e Pirâmide',u:'kits',e:[[4,26.09],[6,37.19],[8,44.39]]},
+ {g:'Kits de caixinhas',c:'P0052',n:'Kit Delícia',ni:'Kit Caixinhas 3',pk:5,cada:'caixinha',d:'Vem com 5 modelos de caixinha: Milk, Pirâmide, Canudo, Love e Sushi',u:'kits',e:[[4,26.39],[6,37.69],[8,44.89]]},
+ {g:'Kits de caixinhas',c:'P0061',n:'Kit Duplinha',ni:'Kit Love + Surpresa',pk:2,cada:'caixinha',d:'Vem com 2 modelos de caixinha: Love e Surpresa',u:'kits',e:[[10,26.09],[15,37.19]]},
+ {g:'Sacolas',c:'P0015',n:'Sacola Nuvem',d:'A queridinha das lembrancinhas',u:'un',e:[[10,28.99],[15,41.39],[20,49.29],[25,57.99],[30,65.29]]},
+ {g:'Sacolas',c:'P0014',n:'Sacola Vertical P',d:'Sacolinha clássica de alça',u:'un',e:[[10,25.49],[15,36.39],[20,43.39],[30,61.19],[40,76.49]]},
+ {g:'Sacolas',c:'P0013',n:'Sacola Boca de Palhaço P',d:'Formato divertido, fecha sem cola',u:'un',e:[[10,22.59],[15,32.19],[20,38.49],[30,54.29]]},
+ {g:'Sacolas',c:'P0051',n:'Kit Sacola Vertical P + Caixa Love',pk:2,par:['sacolas','caixinhas Love'],d:'Sacola e caixinha combinando',u:'kits',e:[[10,28.99],[15,41.39],[20,49.29],[30,69.59]]},
+ {g:'Sacolas',c:'P0053',n:'Kit Sacola Vertical P + Caixa Surpresa',pk:2,par:['sacolas','caixinhas Surpresa'],d:'Sacola e caixinha combinando',u:'kits',e:[[10,28.99],[15,41.39],[20,49.29],[30,69.59],[40,86.99]]},
+ {g:'Sacolas',c:'P0050',n:'Kit Boca de Palhaço P + Caixa Surpresa',pk:2,par:['sacolas','caixinhas Surpresa'],d:'Sacolinha divertida com caixinha',u:'kits',e:[[10,26.09],[15,37.19],[20,44.39],[30,62.69],[40,78.29]]},
+ {g:'Sacolas',c:'P0012',n:'Sacola Boca de Palhaço G',d:'Tamanho maior, com trava',u:'un',e:[[10,25.19],[15,35.89],[20,42.89],[30,60.49]]},
+ {g:'Sacolas',c:'P0038',n:'Saquinho Zip',d:'Saquinho metalizado com fecho zip e arte personalizada',u:'un',e:[[10,32.90],[15,44.90],[20,55.90],[25,67.90],[30,78.90]]},
+ {g:'Caixinhas avulsas',c:'P0001',n:'Caixa Milk',d:'',u:'un',e:[[10,22.59],[15,32.19],[20,38.49],[30,54.29]]},
+ {g:'Caixinhas avulsas',c:'P0004',n:'Caixa Surpresa',d:'',u:'un',e:[[10,22.59],[15,32.19],[20,38.49],[30,54.29]]},
+ {g:'Caixinhas avulsas',c:'P0010',n:'Caixa Love',d:'',u:'un',e:[[10,22.59],[15,32.19],[20,38.49],[30,54.29]]},
+ {g:'Caixinhas avulsas',c:'P0002',n:'Caixa Pirâmide',d:'',u:'un',e:[[10,22.59],[15,32.19],[20,38.49],[30,54.29]]},
+ {g:'Caixinhas avulsas',c:'P0003',n:'Maletinha',d:'',u:'un',e:[[10,22.59],[15,32.19],[20,38.49],[30,54.29]]},
+ {g:'Caixinhas avulsas',c:'P0005',n:'Caixa Canudo',d:'',u:'un',e:[[10,23.49],[15,33.49],[20,39.99],[30,56.39]]},
+ {g:'Centro de mesa',c:'P0055',n:'Kit Cachepô + Placa de Mesa',pk:2,par:['cachepôs','placas'],d:'Decora a mesa dos convidados',u:'kits',e:[[10,29.49],[15,42.09],[20,50.19],[25,58.99],[30,66.39]]},
+ {g:'Centro de mesa',c:'P0027',n:'Caixa Sextavada',d:'',u:'un',e:[[10,24.29],[15,34.69],[20,41.29],[30,58.29]]},
+ {g:'Complementos',c:'P0025',n:'Porta Bis',d:'',u:'un',e:[[20,20.89],[40,39.69],[60,53.29],[80,66.89]]},
+ {g:'Complementos',c:'P0056',n:'Aplique Cenário 3D',d:'Para enfeitar docinhos e lembrancinhas',u:'un',e:[[24,20.49],[36,29.19],[48,34.89]]},
+ {g:'Complementos',c:'P0036',n:'Livro de Colorir',d:'Lembrancinha que entretém a criançada',u:'un',e:[[10,31.29],[15,44.59],[20,53.19],[30,75.09]]}];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R=v=>'R$ '+v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+let S={oc:null,tema:null,sel:{},exc:{}};
+let C=[];try{C=JSON.parse(localStorage.getItem('az-cat-carrinho')||'[]')}catch(e){C=[]}
+const salva=()=>{try{localStorage.setItem('az-cat-carrinho',JSON.stringify(C))}catch(e){}};
+const TEMAS_GAL=[{"id":"t00014","n":"Fundo do Mar Menina","o":["aniversario","mesversario"],"img":"img/t/T00014.jpg","f":1,"l":0},{"id":"t00017","n":"Circo Rosa","o":["aniversario","mesversario"],"img":"img/t/T00017.jpg","f":1,"l":0},{"id":"t00018","n":"Jardim das Borboletas","o":["aniversario","mesversario"],"img":"img/t/T00018.jpg","f":1,"l":0},{"id":"t00019","n":"Borboletas","o":["aniversario","mesversario"],"img":"img/t/T00019.jpg","f":1,"l":0},{"id":"t00020","n":"Princesas","o":["aniversario","mesversario"],"img":"img/t/T00020.jpg","f":1,"l":0},{"id":"t00021","n":"Fazendinha Rosa","o":["aniversario","mesversario"],"img":"img/t/T00021.jpg","f":1,"l":0},{"id":"t00022","n":"Cocomelon","o":["aniversario","mesversario"],"img":"img/t/T00022.jpg","f":1,"l":1},{"id":"t00024","n":"Naruto","o":["aniversario","mesversario"],"img":"img/t/T00024.jpg","f":1,"l":1},{"id":"t00025","n":"Confeitaria Rosa","o":["aniversario","mesversario"],"img":"img/t/T00025.jpg","f":1,"l":0},{"id":"t00026","n":"Bento e Totó","o":["aniversario","mesversario"],"img":"img/t/T00026.jpg","f":1,"l":0},{"id":"t00027","n":"Rapunzel Enrolados","o":["aniversario","mesversario"],"img":"img/t/T00027.jpg","f":1,"l":1},{"id":"t00028","n":"Astronauta","o":["aniversario","mesversario"],"img":"img/t/T00028.jpg","f":1,"l":0},{"id":"t00029","n":"Fundo do Mar Rosa","o":["aniversario","mesversario"],"img":"img/t/T00029.jpg","f":1,"l":0},{"id":"t00030","n":"Number Blocks","o":["aniversario","mesversario"],"img":"img/t/T00030.jpg","f":1,"l":1},{"id":"t00031","n":"Corrida","o":["aniversario","mesversario"],"img":"img/t/T00031.jpg","f":1,"l":0},{"id":"t00032","n":"Futebol Azul","o":["aniversario","mesversario"],"img":"img/t/T00032.jpg","f":1,"l":0},{"id":"t00033","n":"Laço","o":["aniversario","mesversario"],"img":"img/t/T00033.jpg","f":1,"l":0},{"id":"t00034","n":"Safari Baby","o":["cha","mesversario","aniversario"],"img":"img/t/T00034.jpg","f":1,"l":0},{"id":"t00035","n":"Dino Baby","o":["cha","mesversario","aniversario"],"img":"img/t/T00035.jpg","f":1,"l":0},{"id":"t00036","n":"Futebol Verde","o":["aniversario","mesversario"],"img":"img/t/T00036.jpg","f":1,"l":0},{"id":"t00037","n":"Cogumelos Vermelho","o":["aniversario","mesversario"],"img":"img/t/T00037.jpg","f":1,"l":0},{"id":"t00038","n":"Cerejinha","o":["aniversario","mesversario"],"img":"img/t/T00038.jpg","f":1,"l":0},{"id":"t00039","n":"Cavalo","o":["aniversario","mesversario"],"img":"img/t/T00039.jpg","f":1,"l":0},{"id":"t00040","n":"Fazendinha Azul","o":["aniversario","mesversario"],"img":"img/t/T00040.jpg","f":1,"l":0},{"id":"t00041","n":"Frozen Elsa","o":["aniversario","mesversario"],"img":"img/t/T00041.jpg","f":1,"l":1},{"id":"t00044","n":"Batizado Rosa","o":["batizado","cha","aniversario"],"img":"img/t/T00044.jpg","f":1,"l":0},{"id":"t00045","n":"Bailarina","o":["aniversario","mesversario"],"img":"img/t/T00045.jpg","f":1,"l":0},{"id":"t00046","n":"Cogumelo Verde","o":["aniversario","mesversario"],"img":"img/t/T00046.jpg","f":1,"l":0},{"id":"t00047","n":"Batizado Verde","o":["batizado","cha","aniversario"],"img":"img/t/T00047.jpg","f":1,"l":0},{"id":"t00048","n":"Arca de Noé","o":["batizado","cha","aniversario"],"img":"img/t/T00048.jpg","f":1,"l":0},{"id":"t00049","n":"Homem Aranha","o":["aniversario","mesversario"],"img":"img/t/T00049.jpg","f":1,"l":1},{"id":"t00050","n":"Casa Mágica da Gabby","o":["aniversario","mesversario"],"img":"img/t/T00050.jpg","f":1,"l":1},{"id":"t00054","n":"Chapeuzinho Vermelho Floral","o":["aniversario","mesversario"],"img":"img/t/T00054.jpg","f":1,"l":0},{"id":"t00055","n":"Cinderela","o":["aniversario","mesversario"],"img":"img/t/T00055.jpg","f":1,"l":0},{"id":"t00056","n":"O Maior Pintor do Mundo Menino","o":["aniversario","mesversario"],"img":"img/t/T00056.jpg","f":1,"l":0},{"id":"t00057","n":"365 Sorrisos Rosa","o":["aniversario","mesversario"],"img":"img/t/T00057.jpg","f":1,"l":0},{"id":"t00059","n":"Gamer Menino","o":["aniversario","mesversario"],"img":"img/t/T00059.jpg","f":1,"l":0},{"id":"t00060","n":"Bella","o":["aniversario","mesversario"],"img":"img/t/T00060.jpg","f":1,"l":0},{"id":"t00061","n":"Fundo do Mar Menino","o":["aniversario","mesversario"],"img":"img/t/T00061.jpg","f":1,"l":0},{"id":"t00062","n":"Moranguinho Jovem","o":["aniversario","mesversario"],"img":"img/t/T00062.jpg","f":1,"l":0},{"id":"t00063","n":"Fadinha Morango","o":["aniversario","mesversario"],"img":"img/t/T00063.jpg","f":1,"l":0},{"id":"t00064","n":"Minnie Confeiteira","o":["aniversario","mesversario"],"img":"img/t/T00064.jpg","f":1,"l":1},{"id":"t00065","n":"Masha e o Urso","o":["cha","mesversario","aniversario"],"img":"img/t/T00065.jpg","f":1,"l":1},{"id":"t00066","n":"Circo","o":["aniversario","mesversario"],"img":"img/t/T00066.jpg","f":1,"l":0},{"id":"t00067","n":"Dragon Ball","o":["aniversario","mesversario"],"img":"img/t/T00067.jpg","f":1,"l":1},{"id":"t00069","n":"Circo Azul","o":["aniversario","mesversario"],"img":"img/t/T00069.jpg","f":1,"l":0},{"id":"t00070","n":"Moana Baby","o":["cha","mesversario","aniversario"],"img":"img/t/T00070.jpg","f":1,"l":1},{"id":"t00071","n":"Jasmine","o":["aniversario","mesversario"],"img":"img/t/T00071.jpg","f":1,"l":1},{"id":"t00072","n":"Bichinhos","o":["aniversario","mesversario"],"img":"img/t/T00072.jpg","f":1,"l":0},{"id":"t00073","n":"Gamer Menina","o":["aniversario","mesversario"],"img":"img/t/T00073.jpg","f":1,"l":0},{"id":"t00074","n":"Morangos","o":["aniversario","mesversario"],"img":"img/t/T00074.jpg","f":1,"l":0},{"id":"t00075","n":"Cerejinha com Verde","o":["aniversario","mesversario"],"img":"img/t/T00075.jpg","f":1,"l":0},{"id":"t00076","n":"365 Sorrisos Azul","o":["aniversario","mesversario"],"img":"img/t/T00076.jpg","f":1,"l":0},{"id":"t00077","n":"Moranguinho Clássica","o":["aniversario","mesversario"],"img":"img/t/T00077.jpg","f":1,"l":0},{"id":"t00078","n":"Hello Kitty Jardim","o":["aniversario","mesversario"],"img":"img/t/T00078.jpg","f":1,"l":1},{"id":"t00079","n":"Homem Aranha Amazing","o":["aniversario","mesversario"],"img":"img/t/T00079.jpg","f":1,"l":1},{"id":"t00080","n":"Frozen Elsa e Anna","o":["aniversario","mesversario"],"img":"img/t/T00080.jpg","f":1,"l":1},{"id":"t00081","n":"O Maior Pintor do Mundo Menina","o":["aniversario","mesversario"],"img":"img/t/T00081.jpg","f":1,"l":0},{"id":"t00082","n":"Margarida 2","o":["aniversario","mesversario"],"img":"img/t/T00082.jpg","f":1,"l":0},{"id":"t00084","n":"BobZoom","o":["aniversario","mesversario"],"img":"img/t/T00084.jpg","f":1,"l":1},{"id":"t00085","n":"Casal Monstrinho Stitch","o":["aniversario","mesversario"],"img":"img/t/T00085.jpg","f":1,"l":1},{"id":"t00088","n":"Heróis","o":["aniversario","mesversario"],"img":"img/t/T00088.jpg","f":1,"l":0},{"id":"t00090","n":"Jardim Encantado Passarinho","o":["aniversario","mesversario"],"img":"img/t/T00090.jpg","f":1,"l":0},{"id":"t00091","n":"Cavalinho","o":["aniversario","mesversario"],"img":"img/t/T00091.jpg","f":1,"l":0},{"id":"t00092","n":"Ariel","o":["aniversario","mesversario"],"img":"img/t/T00092.jpg","f":1,"l":1},{"id":"t00093","n":"Fundo do Mar Azul","o":["aniversario","mesversario"],"img":"img/t/T00093.jpg","f":1,"l":0},{"id":"t00094","n":"Margarida","o":["aniversario","mesversario"],"img":"img/t/T00094.jpg","f":1,"l":0},{"id":"t00095","n":"Fadinha Lilás","o":["aniversario","mesversario"],"img":"img/t/T00095.jpg","f":1,"l":0},{"id":"t00096","n":"Relâmpago McQueen","o":["aniversario","mesversario"],"img":"img/t/T00096.jpg","f":1,"l":1},{"id":"t00097","n":"Melancia","o":["aniversario","mesversario"],"img":"img/t/T00097.jpg","f":1,"l":0},{"id":"t00098","n":"Jardim das Borboletas Lilás","o":["aniversario","mesversario"],"img":"img/t/T00098.jpg","f":1,"l":0},{"id":"t00101","n":"Batizado Azul","o":["batizado","cha","aniversario"],"img":"img/t/T00101.jpg","f":1,"l":0},{"id":"t00102","n":"Jardim Encantado Rosa","o":["aniversario","mesversario"],"img":"img/t/T00102.jpg","f":1,"l":0},{"id":"t00103","n":"Abelhinha","o":["aniversario","mesversario"],"img":"img/t/T00103.jpg","f":1,"l":0},{"id":"t00106","n":"Dino Baby 2","o":["cha","mesversario","aniversario"],"img":"img/t/T00106.jpg","f":1,"l":0},{"id":"t00110","n":"Mundo Bita Azul","o":["aniversario","mesversario"],"img":"img/t/T00110.jpg","f":1,"l":1},{"id":"t00111","n":"Bob Esponja Azul","o":["aniversario","mesversario"],"img":"img/t/T00111.jpg","f":1,"l":1},{"id":"t00113","n":"Animadinhos","o":["aniversario","mesversario"],"img":"img/t/T00113.jpg","f":1,"l":0},{"id":"t00114","n":"Arco-íris Boho","o":["aniversario","mesversario"],"img":"img/t/T00114.jpg","f":1,"l":0},{"id":"t00115","n":"Bela Adormecida","o":["aniversario","mesversario"],"img":"img/t/T00115.jpg","f":1,"l":0},{"id":"t00116","n":"Bob Esponja Rosa","o":["aniversario","mesversario"],"img":"img/t/T00116.jpg","f":1,"l":1},{"id":"t00117","n":"Boiadeiro Verde","o":["aniversario","mesversario"],"img":"img/t/T00117.jpg","f":1,"l":0},{"id":"t00118","n":"Bombeiro Cute","o":["aniversario","mesversario"],"img":"img/t/T00118.jpg","f":1,"l":0},{"id":"t00119","n":"Borboletas Lilás","o":["aniversario","mesversario"],"img":"img/t/T00119.jpg","f":1,"l":0},{"id":"t00120","n":"Bosque Aquarela Rosa","o":["aniversario","mesversario"],"img":"img/t/T00120.jpg","f":1,"l":0},{"id":"t00121","n":"Bosque Rosê","o":["aniversario","mesversario"],"img":"img/t/T00121.jpg","f":1,"l":0},{"id":"t00122","n":"Bosque Verde","o":["aniversario","mesversario"],"img":"img/t/T00122.jpg","f":1,"l":0},{"id":"t00123","n":"Branca de Neve","o":["aniversario","mesversario"],"img":"img/t/T00123.jpg","f":1,"l":0},{"id":"t00124","n":"Camponesa","o":["aniversario","mesversario"],"img":"img/t/T00124.jpg","f":1,"l":0},{"id":"t00125","n":"Carrinhos","o":["aniversario","mesversario"],"img":"img/t/T00125.jpg","f":1,"l":0},{"id":"t00126","n":"Esportes","o":["aniversario","mesversario"],"img":"img/t/T00126.jpg","f":1,"l":0},{"id":"t00127","n":"Luluca","o":["aniversario","mesversario"],"img":"img/t/T00127.jpg","f":1,"l":1},{"id":"t00128","n":"Meninas Superpoderosas","o":["aniversario","mesversario"],"img":"img/t/T00128.jpg","f":1,"l":1},{"id":"t00129","n":"Mundo Bita Rosa","o":["aniversario","mesversario"],"img":"img/t/T00129.jpg","f":1,"l":1},{"id":"t00130","n":"One Piece","o":["aniversario","mesversario"],"img":"img/t/T00130.jpg","f":1,"l":1},{"id":"t00131","n":"Patinha Menina","o":["cha","mesversario","aniversario"],"img":"img/t/T00131.jpg","f":1,"l":0},{"id":"t00132","n":"Patinho Azul","o":["cha","mesversario","aniversario"],"img":"img/t/T00132.jpg","f":1,"l":0},{"id":"t00133","n":"Patrulha Canina Azul","o":["aniversario","mesversario"],"img":"img/t/T00133.jpg","f":1,"l":1},{"id":"t00134","n":"Patrulha Canina Skye","o":["aniversario","mesversario"],"img":"img/t/T00134.jpg","f":1,"l":1},{"id":"t00135","n":"Pequeno Príncipe","o":["aniversario","mesversario"],"img":"img/t/T00135.jpg","f":1,"l":0},{"id":"t00136","n":"Piquenique Verde","o":["aniversario","mesversario"],"img":"img/t/T00136.jpg","f":1,"l":0},{"id":"t00137","n":"Piquenique Vermelho","o":["aniversario","mesversario"],"img":"img/t/T00137.jpg","f":1,"l":0},{"id":"t00138","n":"Sereia Cute","o":["aniversario","mesversario"],"img":"img/t/T00138.jpg","f":1,"l":0},{"id":"t00139","n":"Sereia Cute 2","o":["aniversario","mesversario"],"img":"img/t/T00139.jpg","f":1,"l":0},{"id":"t00140","n":"Sonic","o":["aniversario","mesversario"],"img":"img/t/T00140.jpg","f":1,"l":1},{"id":"t00141","n":"Super Mario","o":["aniversario","mesversario"],"img":"img/t/T00141.jpg","f":1,"l":1},{"id":"t00142","n":"Tiana","o":["aniversario","mesversario"],"img":"img/t/T00142.jpg","f":1,"l":1},{"id":"t00143","n":"Toy Story","o":["aniversario","mesversario"],"img":"img/t/T00143.jpg","f":1,"l":1},{"id":"t00144","n":"Transporte","o":["aniversario","mesversario"],"img":"img/t/T00144.jpg","f":1,"l":0},{"id":"t00146","n":"Trator do Campo","o":["aniversario","mesversario"],"img":"img/t/T00146.jpg","f":1,"l":0},{"id":"t00147","n":"Tubarão","o":["aniversario","mesversario"],"img":"img/t/T00147.jpg","f":1,"l":0},{"id":"t00148","n":"Turma da Boiadeirinha","o":["aniversario","mesversario"],"img":"img/t/T00148.jpg","f":1,"l":0},{"id":"t00149","n":"Unicórnio Estrelinha","o":["aniversario","mesversario"],"img":"img/t/T00149.jpg","f":1,"l":0},{"id":"t00150","n":"Unicórnio Candy","o":["aniversario","mesversario"],"img":"img/t/T00150.jpg","f":1,"l":0},{"id":"t00151","n":"Unicórnio 3","o":["aniversario","mesversario"],"img":"img/t/T00151.jpg","f":1,"l":0},{"id":"t00152","n":"Ursinha Realeza Rosa","o":["cha","mesversario","aniversario"],"img":"img/t/T00152.jpg","f":1,"l":0},{"id":"t00153","n":"Ursinho Marinheiro","o":["cha","mesversario","aniversario"],"img":"img/t/T00153.jpg","f":1,"l":0},{"id":"t00154","n":"Ursinho Realeza Azul","o":["cha","mesversario","aniversario"],"img":"img/t/T00154.jpg","f":1,"l":0},{"id":"t00155","n":"Urso Aviador","o":["cha","mesversario","aniversario"],"img":"img/t/T00155.jpg","f":1,"l":0},{"id":"t00156","n":"Valente Merida","o":["aniversario","mesversario"],"img":"img/t/T00156.jpg","f":1,"l":1},{"id":"t00157","n":"Vaquinha Rosa","o":["aniversario","mesversario"],"img":"img/t/T00157.jpg","f":1,"l":0},{"id":"t00158","n":"Videogame","o":["aniversario","mesversario"],"img":"img/t/T00158.jpg","f":1,"l":0},{"id":"t00159","n":"Vingadores","o":["aniversario","mesversario"],"img":"img/t/T00159.jpg","f":1,"l":1},{"id":"t00160","n":"Vingadores Cute","o":["aniversario","mesversario"],"img":"img/t/T00160.jpg","f":1,"l":1},{"id":"t00161","n":"Alice","o":["aniversario","mesversario"],"img":"img/t/T00161.jpg","f":1,"l":1},{"id":"t00162","n":"Boiadeira","o":["aniversario","mesversario"],"img":"img/t/T00162.jpg","f":1,"l":0},{"id":"t00163","n":"Capivara Baby","o":["cha","mesversario","aniversario"],"img":"img/t/T00163.jpg","f":1,"l":0},{"id":"t00164","n":"Carrinho Aquarela","o":["aniversario","mesversario"],"img":"img/t/T00164.jpg","f":1,"l":0},{"id":"t00165","n":"Cavalo Menina","o":["aniversario","mesversario"],"img":"img/t/T00165.jpg","f":1,"l":0},{"id":"t00166","n":"Chá de Ursinha","o":["cha","mesversario","aniversario"],"img":"img/t/T00166.jpg","f":1,"l":0},{"id":"t00167","n":"Chá de Ursinho Azul","o":["cha","mesversario","aniversario"],"img":"img/t/T00167.jpg","f":1,"l":0},{"id":"t00168","n":"Circo Menina","o":["aniversario","mesversario"],"img":"img/t/T00168.jpg","f":1,"l":0},{"id":"t00169","n":"Circo Menino","o":["aniversario","mesversario"],"img":"img/t/T00169.jpg","f":1,"l":0},{"id":"t00170","n":"Dia das Crianças","o":["aniversario","mesversario"],"img":"img/t/T00170.jpg","f":1,"l":0},{"id":"t00171","n":"Dinossauro","o":["aniversario","mesversario"],"img":"img/t/T00171.jpg","f":1,"l":0},{"id":"t00172","n":"Fazendinha","o":["aniversario","mesversario"],"img":"img/t/T00172.jpg","f":1,"l":0},{"id":"t00173","n":"Fundo do Mar","o":["aniversario","mesversario"],"img":"img/t/T00173.jpg","f":1,"l":0},{"id":"t00174","n":"Hello Kitty","o":["aniversario","mesversario"],"img":"img/t/T00174.jpg","f":1,"l":1},{"id":"t00175","n":"Jardim","o":["aniversario","mesversario"],"img":"img/t/T00175.jpg","f":1,"l":0},{"id":"t00176","n":"Joaninha","o":["aniversario","mesversario"],"img":"img/t/T00176.jpg","f":1,"l":0},{"id":"t00177","n":"Minecraft","o":["aniversario","mesversario"],"img":"img/t/T00177.jpg","f":1,"l":1},{"id":"t00178","n":"Moranguinho","o":["aniversario","mesversario"],"img":"img/t/T00178.jpg","f":1,"l":1},{"id":"t00179","n":"Nossa Senhora","o":["batizado","cha","aniversario"],"img":"img/t/T00179.jpg","f":1,"l":0},{"id":"t00180","n":"Patrick","o":["aniversario","mesversario"],"img":"img/t/T00180.jpg","f":1,"l":1},{"id":"t00181","n":"Pokémon","o":["aniversario","mesversario"],"img":"img/t/T00181.jpg","f":1,"l":1},{"id":"t00182","n":"Pool Party","o":["aniversario","mesversario"],"img":"img/t/T00182.jpg","f":1,"l":0},{"id":"t00183","n":"Safari","o":["aniversario","mesversario"],"img":"img/t/T00183.jpg","f":1,"l":0},{"id":"t00184","n":"Sereia","o":["aniversario","mesversario"],"img":"img/t/T00184.jpg","f":1,"l":0},{"id":"t00185","n":"Solzinho","o":["aniversario","mesversario"],"img":"img/t/T00185.jpg","f":1,"l":0}];
+TEMAS.push(...TEMAS_GAL);
+/* fotos por tema e peça: FT[tema][codigo] = [imagens]; GER[codigo] = foto de exemplo da peça */
+const FT={"t00153":{"P0015":["img/t/T00153.jpg"]},"t00073":{"P0015":["img/t/T00073.jpg"]},"t00135":{"P0015":["img/t/T00135.jpg"]},"t00148":{"P0015":["img/t/T00148.jpg"]},"t00040":{"P0015":["img/t/T00040.jpg"]},"t00066":{"P0015":["img/t/T00066.jpg"]},"t00036":{"P0015":["img/t/T00036.jpg"]},"t00136":{"P0015":["img/t/T00136.jpg"]},"t00035":{"P0015":["img/t/T00035.jpg"]},"t00037":{"P0015":["img/t/T00037.jpg"]},"t00071":{"P0015":["img/t/T00071.jpg"]},"t00026":{"P0015":["img/t/T00026.jpg"]},"t00050":{"P0015":["img/t/T00050.jpg"]},"t00033":{"P0015":["img/t/T00033.jpg"]},"t00129":{"P0015":["img/t/T00129.jpg"]},"t00065":{"P0015":["img/t/T00065.jpg"]},"t00146":{"P0015":["img/t/T00146.jpg"]},"t00029":{"P0015":["img/t/T00029.jpg"]},"t00048":{"P0015":["img/t/T00048.jpg"]},"t00034":{"P0015":["img/t/T00034.jpg"]},"t00128":{"P0015":["img/t/T00128.jpg"]},"t00102":{"P0015":["img/t/T00102.jpg"]},"t00115":{"P0015":["img/t/T00115.jpg"]},"t00120":{"P0015":["img/t/T00120.jpg"]},"t00106":{"P0015":["img/t/T00106.jpg"]},"t00096":{"P0015":["img/t/T00096.jpg"]},"t00093":{"P0015":["img/t/T00093.jpg"]},"t00092":{"P0015":["img/t/T00092.jpg"]},"t00159":{"P0015":["img/t/T00159.jpg"]},"t00075":{"P0015":["img/t/T00075.jpg"]},"t00072":{"P0015":["img/t/T00072.jpg"]},"t00124":{"P0015":["img/t/T00124.jpg"]},"t00081":{"P0015":["img/t/T00081.jpg"]},"t00032":{"P0015":["img/t/T00032.jpg"]},"t00064":{"P0015":["img/t/T00064.jpg"]},"t00024":{"P0015":["img/t/T00024.jpg"]},"t00076":{"P0015":["img/t/T00076.jpg"]},"t00131":{"P0015":["img/t/T00131.jpg"]},"t00041":{"P0015":["img/t/T00041.jpg"]},"t00084":{"P0015":["img/t/T00084.jpg"]},"t00110":{"P0015":["img/t/T00110.jpg"]},"t00144":{"P0015":["img/t/T00144.jpg"]},"t00142":{"P0015":["img/t/T00142.jpg"]},"t00118":{"P0015":["img/t/T00118.jpg"]},"t00125":{"P0015":["img/t/T00125.jpg"]},"t00114":{"P0015":["img/t/T00114.jpg"]},"t00098":{"P0015":["img/t/T00098.jpg"]},"t00054":{"P0015":["img/t/T00054.jpg"]},"t00150":{"P0015":["img/t/T00150.jpg"]},"t00062":{"P0015":["img/t/T00062.jpg"]},"t00074":{"P0015":["img/t/T00074.jpg"]},"t00147":{"P0015":["img/t/T00147.jpg"]},"t00018":{"P0015":["img/t/T00018.jpg"]},"t00031":{"P0015":["img/t/T00031.jpg"]},"t00140":{"P0015":["img/t/T00140.jpg"]},"t00101":{"P0015":["img/t/T00101.jpg"]},"t00103":{"P0015":["img/t/T00103.jpg"]},"t00044":{"P0015":["img/t/T00044.jpg"]},"t00070":{"P0015":["img/t/T00070.jpg"]},"t00063":{"P0015":["img/t/T00063.jpg"]},"t00028":{"P0015":["img/t/T00028.jpg"]},"t00047":{"P0015":["img/t/T00047.jpg"]},"t00095":{"P0015":["img/t/T00095.jpg"]},"t00119":{"P0015":["img/t/T00119.jpg"]},"t00132":{"P0015":["img/t/T00132.jpg"]},"t00160":{"P0015":["img/t/T00160.jpg"]},"t00123":{"P0015":["img/t/T00123.jpg"]},"t00157":{"P0015":["img/t/T00157.jpg"]},"t00039":{"P0015":["img/t/T00039.jpg"]},"t00149":{"P0015":["img/t/T00149.jpg"]},"t00138":{"P0015":["img/t/T00138.jpg"]},"t00152":{"P0015":["img/t/T00152.jpg"]},"t00046":{"P0015":["img/t/T00046.jpg"]},"t00030":{"P0015":["img/t/T00030.jpg"]},"t00056":{"P0015":["img/t/T00056.jpg"]},"t00156":{"P0015":["img/t/T00156.jpg"]},"t00038":{"P0015":["img/t/T00038.jpg"]},"t00143":{"P0015":["img/t/T00143.jpg"]},"t00049":{"P0015":["img/t/T00049.jpg"]},"t00141":{"P0015":["img/t/T00141.jpg"]},"t00020":{"P0015":["img/t/T00020.jpg"]},"t00027":{"P0015":["img/t/T00027.jpg"]},"t00055":{"P0015":["img/t/T00055.jpg"]},"t00139":{"P0015":["img/t/T00139.jpg"]},"t00137":{"P0015":["img/t/T00137.jpg"]},"t00061":{"P0015":["img/t/T00061.jpg"]},"t00069":{"P0015":["img/t/T00069.jpg"]},"t00127":{"P0015":["img/t/T00127.jpg"]},"t00151":{"P0015":["img/t/T00151.jpg"]},"t00154":{"P0015":["img/t/T00154.jpg"]},"t00077":{"P0015":["img/t/T00077.jpg"]},"t00078":{"P0015":["img/t/T00078.jpg"]},"t00059":{"P0015":["img/t/T00059.jpg"]},"t00094":{"P0015":["img/t/T00094.jpg"]},"t00158":{"P0015":["img/t/T00158.jpg"]},"t00082":{"P0015":["img/t/T00082.jpg"]},"t00134":{"P0015":["img/t/T00134.jpg"]},"t00122":{"P0015":["img/t/T00122.jpg"]},"t00080":{"P0015":["img/t/T00080.jpg"]},"t00117":{"P0015":["img/t/T00117.jpg"]},"t00017":{"P0015":["img/t/T00017.jpg"]},"t00126":{"P0015":["img/t/T00126.jpg"]},"t00088":{"P0015":["img/t/T00088.jpg"]},"t00021":{"P0015":["img/t/T00021.jpg"]},"t00022":{"P0015":["img/t/T00022.jpg"]},"t00067":{"P0015":["img/t/T00067.jpg"]},"t00079":{"P0015":["img/t/T00079.jpg"]},"t00130":{"P0015":["img/t/T00130.jpg"]},"t00111":{"P0015":["img/t/T00111.jpg"]},"t00121":{"P0015":["img/t/T00121.jpg"]},"t00085":{"P0015":["img/t/T00085.jpg"]},"t00091":{"P0015":["img/t/T00091.jpg"]},"t00060":{"P0015":["img/t/T00060.jpg"]},"t00057":{"P0015":["img/t/T00057.jpg"]},"t00116":{"P0015":["img/t/T00116.jpg"]},"t00090":{"P0015":["img/t/T00090.jpg"]},"t00014":{"P0015":["img/t/T00014.jpg"]},"t00133":{"P0015":["img/t/T00133.jpg"]},"t00145":{"P0015":["img/t/T00145.jpg"]},"t00113":{"P0015":["img/t/T00113.jpg"]},"t00155":{"P0015":["img/t/T00155.jpg"]},"t00097":{"P0015":["img/t/T00097.jpg"]},"t00181":{"P0038":["img/t/T00181.jpg"]},"t00183":{"P0038":["img/t/T00183.jpg"]},"t00167":{"P0038":["img/t/T00167.jpg"]},"t00173":{"P0038":["img/t/T00173.jpg"]},"t00179":{"P0038":["img/t/T00179.jpg"]},"t00019":{"P0038":["img/t/T00019.jpg"]},"t00169":{"P0038":["img/t/T00169.jpg"]},"t00182":{"P0038":["img/t/T00182.jpg"]},"t00176":{"P0038":["img/t/T00176.jpg"]},"t00163":{"P0038":["img/t/T00163.jpg"]},"t00177":{"P0038":["img/t/T00177.jpg"]},"t00170":{"P0038":["img/t/T00170.jpg"]},"t00165":{"P0038":["img/t/T00165.jpg"]},"t00172":{"P0038":["img/t/T00172.jpg"]},"t00025":{"P0038":["img/t/T00025.jpg"]},"t00174":{"P0038":["img/t/T00174.jpg"]},"t00045":{"P0038":["img/t/T00045.jpg"]},"t00162":{"P0038":["img/t/T00162.jpg"]},"t00184":{"P0038":["img/t/T00184.jpg"]},"t00171":{"P0038":["img/t/T00171.jpg"]},"t00178":{"P0038":["img/t/T00178.jpg"]},"t00164":{"P0038":["img/t/T00164.jpg"]},"t00166":{"P0038":["img/t/T00166.jpg"]},"t00185":{"P0038":["img/t/T00185.jpg"]},"t00161":{"P0038":["img/t/T00161.jpg"]},"t00180":{"P0038":["img/t/T00180.jpg"]},"t00168":{"P0038":["img/t/T00168.jpg"]},"t00175":{"P0038":["img/t/T00175.jpg"]}};
+const GER={"P0048":["img/p/fc310d79.jpg","img/p/1adaff73.jpg","img/p/766fab40.jpg"],"P0049":["img/p/843887fb.jpg","img/p/4d0ee52f.jpg","img/p/6488e2d4.jpg"],"P0052":["img/p/f66ddcce.jpg","img/p/b3c0f33e.jpg","img/p/32e2bd25.jpg"],"P0061":["img/p/9a3c6fcc.jpg","img/p/cc014f14.jpg","img/p/2368b8af.jpg"],"P0015":["img/p/460c618a.jpg","img/p/3834ec8b.jpg","img/p/49e3446d.jpg"],"P0014":["img/p/26f15b6d.jpg","img/p/059fddf9.jpg","img/p/5c9329e7.jpg"],"P0051":["img/p/26f15b6d.jpg","img/p/6dcf51ab.jpg"],"P0001":["img/p/71265bae.jpg","img/p/418625b5.jpg"],"P0004":["img/p/d8930b17.jpg","img/p/8f0b2c46.jpg","img/p/84091e7c.jpg"],"P0010":["img/p/6dcf51ab.jpg","img/p/58a66a41.jpg","img/p/2b1bdc6d.jpg"],"P0002":["img/p/8fdeb202.jpg"],"P0003":["img/p/2a7ccfd5.jpg"],"P0005":["img/p/9812ccde.jpg"],"P0055":["img/p/da54f81c.jpg","img/p/d472877f.jpg","img/p/c3b9aa0f.jpg"],"P0027":["img/p/9eab413a.jpg","img/p/7ee6e603.jpg","img/p/724a74d4.jpg"],"P0025":["img/p/6b0319c8.jpg","img/p/daa1cd5a.jpg","img/p/7c03b1db.jpg"],"P0056":["img/p/07969607.jpg","img/p/6166dedc.jpg","img/p/e3e62e66.jpg"],"P0053":["img/p/26f15b6d.jpg","img/p/d8930b17.jpg"],"P0050":["img/p/d8930b17.jpg"]};
+const imgT=t=>t.img||('img/'+t.id+'.jpg');
+const temaDe=id=>TEMAS.find(t=>t.id===id);
+const prodDe=c=>P.find(p=>p.c===c);
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)};
+
+function diasUteis(n){const d=new Date();d.setHours(12,0,0,0);let k=0;while(k<n){d.setDate(d.getDate()+1);const w=d.getDay();if(w!==0&&w!==6)k++}return d}
+const dataBR=d=>d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'});
+
+const GRUPOS=[{id:'sacolas',g:'Sacolas',n:'Sacolas e saquinhos',c:'#5E2A84',f:'P0015'},{id:'kits',g:'Kits de caixinhas',n:'Kits de caixinhas',c:'#7A3E9D',f:'P0049'},{id:'avulsas',g:'Caixinhas avulsas',n:'Caixinhas avulsas',c:'#9B6BC4',f:'P0010'},{id:'mesa',g:'Centro de mesa',n:'Centro de mesa',c:'#B87ACB',f:'P0055'},{id:'compl',g:'Complementos',n:'Complementos',c:'#D0679C',f:'P0025'}];
+const qtdG=(p,q)=>p.pk?`${q*p.pk} peças`:`${q} unidades`;
+const qtdS=(p,q)=>p.par?`${q} ${p.par[0]} + ${q} ${p.par[1]}`:p.pk?`${q} de cada ${p.cada}`:'';
+const qtdTxt=(p,q)=>qtdG(p,q)+(qtdS(p,q)?` (${qtdS(p,q)})`:'');
+const aPartir=p=>p.cons?'Preço sob consulta':`a partir de ${R(p.e[0][1])} (${qtdG(p,p.e[0][0])})`;
+function telaGrupo(id){const G=GRUPOS.find(x=>x.id===id);
+ return `<div class="trilha"><button data-ir="inicio">Início</button>›<span>${esc(G.n)}</span></div>
+ <h2 class="sec-t">${esc(G.n)}</h2><p class="sec-s">Escolha a peça e depois o tema.</p>
+ <div class="pecas">${P.filter(p=>p.g===G.g).map(p=>{const f=(GER[p.c]||[])[0];return `<button class="peca" data-peca="${p.c}">${f?`<img src="${f}" alt="" loading="lazy">`:'<span class="semfoto">foto em breve</span>'}<b>${esc(p.n)}</b><small>${aPartir(p)}</small><i>${(n=>n?n+' temas com foto':TEMAS.length+' temas')(TEMAS.filter(t=>(FT[t.id]||{})[p.c]).length)} ›</i></button>`}).join('')}</div>`}
+function telaPeca(c){const p=prodDe(c),G=GRUPOS.find(x=>x.g===p.g);
+ const com=TEMAS.filter(t=>(FT[t.id]||{})[c]),sem=TEMAS.filter(t=>!(FT[t.id]||{})[c]);
+ const cart=(t,u)=>u?`<button class="tema foto" data-tema="${t.id}" data-foco="${c}" data-n="${esc(t.n.toLowerCase())}"><img src="${u}" alt="" loading="lazy"><b>${esc(t.n)}</b></button>`:`<button class="tema chip" data-tema="${t.id}" data-foco="${c}" data-n="${esc(t.n.toLowerCase())}"><b>${esc(t.n)}</b></button>`;
+ const ex=(GER[c]||[])[0];
+ return `<div class="trilha"><button data-ir="inicio">Início</button>›<button data-grupo="${G.id}">${esc(G.n)}</button>›<span>${esc(p.n)}</span></div>
+ <h2 class="sec-t">${esc(p.n)}</h2><p class="sec-s">${esc(p.d||'')} · ${aPartir(p)}. Toque no tema que você quer.</p>
+ ${ex&&!com.length?`<div class="pfotos" style="max-width:420px"><img src="${ex}" alt=""><span class="pex">foto de exemplo · a arte vem no tema que você escolher</span></div>`:''}
+ <input id="busca" class="busca" type="search" placeholder="Procurar tema…" autocomplete="off">
+ ${com.length?`<h3 class="grupo-t">Com foto deste tema</h3><div class="temas">${com.map(t=>cart(t,FT[t.id][c][0])).join('')}</div>`:''}
+ <h3 class="grupo-t">${com.length?'Outros temas com arte pronta':'Temas com arte pronta'}</h3><div class="temas">${sem.map(t=>cart(t,t.f?'':imgT(t))).join('')}</div>
+ <p id="nada" class="sec-s" hidden>Não achamos esse tema. Fale com a gente no WhatsApp: fazemos a arte.</p>`}
+const FAQ=[
+ ['Quando meu pedido fica pronto?','Arte do catálogo: em até 3 dias úteis. Arte exclusiva: em até 7 dias úteis. O prazo conta a partir do dia útil seguinte ao pagamento (pagou na sexta, começa a contar na segunda). Você já vê a data certinha no carrinho.'],
+ ['Que dia chega na minha casa?','Depende do frete. Retirando no ateliê, você busca na data em que fica pronto. No envio, o prazo da transportadora ou dos Correios aparece junto com o valor do frete, e conta depois da postagem.'],
+ ['Vocês entregam?','Você escolhe: retirar no ateliê (grátis), mandar um Uber ou motoboy buscar (a corrida é por sua conta) ou receber pelos Correios/transportadora (cotamos pelo seu CEP).'],
+ ['O que vai personalizado?','O nome e a idade da criança, do jeito que você escrever no carrinho. A arte do tema já está pronta, como nas fotos.'],
+ ['Posso mudar a arte ou pedir outro tema?','Pode, com a opção Arte exclusiva: a gente cria com você pelo WhatsApp e o prazo passa para 7 dias úteis. Se não achar o seu tema, chame a gente: fazemos a arte.'],
+ ['O que significa 20 peças (4 de cada)?','É o total de caixinhas que você recebe. No Kit Encanto, por exemplo, são 5 modelos diferentes: com 20 peças vêm 4 de cada modelo.'],
+ ['Como eu pago?','No Pix, com 5% de desconto, direto no carrinho. No cartão, mandamos um link seguro do Mercado Pago, em até 2x sem juros acima de R$ 100.']];
+function blocoFaq(){return `<h2 class="sec-t" style="margin-top:32px">Dúvidas frequentes</h2><div class="faq">${FAQ.map(([p,r])=>`<details><summary>${esc(p)}</summary><p>${esc(r)}</p></details>`).join('')}</div>
+ <p class="sec-s" style="margin-top:12px">Ficou alguma dúvida? <a href="https://wa.me/${CFG.whats}?text=${encodeURIComponent('Oi! Vim pelo catálogo e fiquei com uma dúvida.')}">Fale com a gente no WhatsApp</a>.</p>`}
+const VIDS={milk:'Caixa Milk',bala:'Caixa Bala',piramide:'Caixa Pirâmide',canudo:'Caixa Canudo',love:'Caixa Love',maletinha:'Maletinha Redonda',surpresa:'Caixa Surpresinha',sushi:'Caixa Sushi',cubo:'Caixa Cubo',cenario:'Caixa Cubo Cenário',sextavada:'Caixa Sextavada',kitsurpresa:'Kit Surpresinha + Boca de Palhaço',nuvem:'Sacola Nuvem',vertical:'Sacolinha Vertical P',bocap:'Sacola Boca de Palhaço P',a3:'Sacola A3'};
+const VIDP={P0010:['love'],P0004:['surpresa'],P0025:['bis'],P0056:['aplique'],P0055:['cachepo'],P0061:['love','surpresa'],P0051:['love'],P0053:['surpresa'],P0050:['surpresa']};
+const botoesVid=c=>'';const _bv=c=>(VIDP[c]||[]).map(v=>`<button class="vid-b" data-vid="${v}">▶ Ver ${esc(VIDS[v])} em vídeo</button>`).join('');
+function telaVideos(){return `<div class="trilha"><button data-ir="inicio">Início</button>›<span>O que cabe</span></div>
+ <h2 class="sec-t">O que cabe na minha lembrancinha?</h2><p class="sec-s">A gente enche cada peça com docinhos de verdade, para você ver quanto cabe. Toque na peça e assista.</p>
+ <div class="pecas">${Object.entries(VIDS).map(([k,n])=>`<button class="peca vidcard" data-vid="${k}"><span class="play"><img src="v/${k}.jpg" alt="" loading="lazy"><i>▶</i></span><b>${esc(n)}</b></button>`).join('')}</div>`}
+function abreVideo(k){const z=document.createElement('div');z.className='zoom';z.innerHTML=`<div class="zfotos" style="align-items:center;justify-content:center"><video src="v/${k}.mp4" poster="v/${k}.jpg" controls autoplay playsinline style="max-height:82vh;max-width:100%;border-radius:16px"></video></div><button>Fechar ✕</button><p>${esc(VIDS[k])}</p>`;document.body.appendChild(z);z.addEventListener('click',e=>{if(e.target.tagName!=='VIDEO')z.remove()})}
+function telaInicio(){
+ S.oc=null;S.tema=null;
+ return `<h2 class="sec-t">O que você procura?</h2><p class="sec-s">Toque na linha de produtos.</p>
+ <div class="linhas">${SETORES.map(s=>`<button class="linha-b${s.img?' com-foto':''}" data-setor="${s.id}" style="--c:${s.c}${s.img?`;--f:url(${s.img})`:''}">${s.img?'':`<span class="e">${s.e}</span>`}<b>${esc(s.n)}</b><small>${s.on||s.vit?'Aberto agora':'Em breve'}</small></button>`).join('')}</div>
+ <button class="vidhome" data-ir="videos"><span class="ico">▶</span><span><b>O que cabe na minha lembrancinha?</b><small>Clique aqui e assista aos vídeos</small></span></button>
+ <h2 class="sec-t" style="margin-top:28px">Ver por produto</h2><p class="sec-s">Quer só sacolinha, só caixinha? Escolha aqui.</p>
+ <div class="pecas">${GRUPOS.map(G=>{const f=(GER[G.f]||[])[0];return `<button class="peca grupo-b" data-grupo="${G.id}" style="--c:${G.c}">${f?`<img src="${f}" alt="" loading="lazy">`:''}<b>${esc(G.n)}</b><small>${P.filter(p=>p.g===G.g).length} modelos · ${TEMAS.length} temas</small></button>`}).join('')}</div>
+ <h2 class="sec-t" style="margin-top:28px">Ou monte a festa por tema: qual a ocasião?</h2><p class="sec-s">Toque na sua festa para ver os temas.</p>
+ <div class="grade">${OCAS.map(o=>`<button class="opc${o.ideia?' ideia':''}" data-oc="${o.id}"><span class="ic" style="background:${o.c}">${esc(o.n[0])}</span><b>${esc(o.n)}</b><small>${esc(o.s)}</small></button>`).join('')}</div>
+ <h2 class="sec-t" style="margin-top:28px">Todos os temas</h2><p class="sec-s">${TEMAS.length} temas com arte pronta. Procure pelo nome:</p>
+ <input id="busca" class="busca" type="search" placeholder="Ex.: safari, unicórnio, circo…" autocomplete="off">
+ ${gradeTemas(TEMAS)}<p id="nada" class="sec-s" hidden>Não achamos esse tema. Fale com a gente no WhatsApp: fazemos a arte.</p>${blocoFaq()}`}
+
+const gradeTemas=l=>`<div class="temas">${l.map((t,k)=>`<button class="tema${t.f?' foto':''}${k>=12?' mais':''}" data-tema="${t.id}" data-n="${esc(t.n.toLowerCase())}"><img src="${imgT(t)}" alt="" loading="lazy"><b>${esc(t.n)}</b><small>${t.o.map(o=>OCAS.find(x=>x.id===o).n).slice(0,2).join(' · ')}</small></button>`).join('')}</div>${l.length>12?`<button class="vermais" data-vermais>Ver mais temas (${l.length-12})</button>`:''}`;
+
+function telaOcasiao(id){
+ const o=OCAS.find(x=>x.id===id);S.oc=id;
+ if(o.ideia)return `<div class="trilha"><button data-ir="inicio">Início</button>›<span>${esc(o.n)}</span></div>
+ <h2 class="sec-t">Traga a sua ideia</h2><p class="sec-s">Para casamento, empresas, escolas e creches, adaptamos as nossas peças à sua identidade visual: caixinhas, cartões, adesivos, cards de agradecimento.</p>
+ <a class="final" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/${CFG.whats}?text=${encodeURIComponent('Oi! Vim pelo catálogo e quero montar um pedido personalizado para '+o.n.toLowerCase()+'.')}">Conversar no WhatsApp</a>
+ <p class="amostra">WhatsApp (11) 98456-1429</p>`;
+ const l=TEMAS.filter(t=>t.o.includes(id));
+ return `<div class="trilha"><button data-ir="inicio">Início</button>›<span>${esc(o.n)}</span></div>
+ <h2 class="sec-t">Temas para ${esc(o.n.toLowerCase())}</h2><p class="sec-s">${l.length} temas com arte pronta.</p>${gradeTemas(l)}
+ <p class="sec-s" style="margin-top:20px">Não achou o seu tema? Fale com a gente no WhatsApp: temos outras artes.</p>`}
+
+function cardProd(p){
+ if(p.cons){const fs=(FT[S.tema]||{})[p.c]||GER[p.c]||[];return `<article class="prod" data-c="${p.c}">${fs.length?`<div class="pfotos">${fs.map(u=>`<img src="${u}" alt="" loading="lazy">`).join('')}</div>`:''}<div><h3>${esc(p.n)}</h3><p class="desc">${esc(p.d)}</p></div>
+ <div class="linha"><div class="preco" style="font-size:18px">Preço sob consulta</div><a class="add" style="text-decoration:none" href="https://wa.me/${CFG.whats}?text=${encodeURIComponent('Oi! Quero saber do '+p.n+(S.tema?' no tema '+temaDe(S.tema).n:'')+'.')}">Pedir no WhatsApp</a></div></article>`}
+ const i=S.sel[p.c]??0,[q,v]=p.e[i],base=p.e[0][1]/p.e[0][0];
+ const fs=(FT[S.tema]||{})[p.c]||GER[p.c]||[],ex=!(FT[S.tema]||{})[p.c]&&fs.length;
+ return `<article class="prod" data-c="${p.c}">${fs.length?`<div class="pfotos">${fs.map(u=>`<img src="${u}" alt="${esc(p.n)}" loading="lazy">`).join('')}${ex?'<span class="pex">foto de exemplo · a arte vem no seu tema</span>':''}</div>`:''}${botoesVid(p.c)}<div><h3>${esc(p.n)}</h3>${p.d?`<p class="desc">${esc(p.d)}</p>`:''}</div>
+ <div class="escada" role="group" aria-label="Quantidade">${p.e.map(([qq,vv],k)=>{const off=Math.round((1-(vv/qq)/base)*100);return `<button aria-pressed="${k===i}" data-q="${k}"><b>${qtdG(p,qq)}</b>${qtdS(p,qq)?`<small class="cada">${qtdS(p,qq)}</small>`:''}${R(vv)}${off>0?`<br><i>economia de ${off}%</i>`:''}</button>`}).join('')}</div>
+ <label class="chk"><input type="checkbox" data-exc ${S.exc[p.c]?'checked':''}><span>Quero arte exclusiva (criamos com você pelo WhatsApp; prazo de ${CFG.prazoExc} dias úteis)</span></label>
+ <div class="linha"><div class="preco">${R(v)}<small>${qtdTxt(p,q)} · ${R(v/(p.pk?q*p.pk:q))} por peça</small></div><button class="add" data-add>Adicionar</button></div></article>`}
+
+function telaTema(id){
+ const t=temaDe(id);S.tema=id;const grupos=[...new Set(P.map(p=>p.g))];
+ return `<div class="trilha"><button data-ir="inicio">Início</button>›${S.oc?`<button data-oc="${S.oc}">${esc(OCAS.find(o=>o.id===S.oc).n)}</button>›`:''}<span>${esc(t.n)}</span></div>
+ <div class="cabtema${t.f?' foto':''}"><img src="${imgT(t)}" alt=""><div><h2 class="sec-t">Coleção ${esc(t.n)}</h2><p class="sec-s" style="margin:0">Escolha as peças e a quantidade. Quanto mais leva, menos paga por unidade.</p></div></div>
+ ${grupos.map(g=>`<h3 class="grupo-t">${esc(g)}</h3><div class="lista">${P.filter(p=>p.g===g).map(cardProd).join('')}</div>`).join('')}
+ <p class="amostra">As peças disponíveis podem variar de tema para tema; confirmamos tudo no WhatsApp antes do pagamento.</p>`}
+
+document.addEventListener('input',e=>{if(e.target.id!=='busca')return;const q=e.target.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();let n=0;document.querySelectorAll('.temas .tema').forEach(b=>{const ok=!q||b.dataset.n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q);b.hidden=!ok;b.classList.toggle('buscando',!!q);if(ok)n++});const vm=document.querySelector('[data-vermais]');if(vm)vm.hidden=!!q;const z=document.getElementById('nada');if(z)z.hidden=n>0});
+const TIPOS={conteudo:['✍️','Com conteúdo','Traz textos e reflexões prontos para cada dia.'],leitura:['📖','Leitura da Bíblia','Indica o trecho da Bíblia do dia e tem espaço para o que você aprendeu.'],anotar:['🖊️','Para anotar','Páginas guiadas para você escrever suas orações e o que Deus falou.']};
+const DEV=[{id:'curadas',n:'Devocional Curadas para Curar',t:'anotar',f:4,sobre:'Para a mulher que quer cuidar do coração com Deus: páginas guiadas para escrever suas orações, o que leu e o que Deus falou.',d:'A5, 200 páginas em offset 75g, capa dura e wire-o',v:49.90},
+ {id:'homem-honra',n:'Devocional Homem de Honra',t:'anotar',f:4,sobre:'Diário devocional masculino: orações, versículos que marcaram, orações pela família e compromissos com Deus.',d:'A5, 200 páginas em offset 75g, capa dura e wire-o',v:49.90},
+ {id:'lacos-rosas',n:'Devocional Laços e Rosas',t:'anotar',f:5,d:'A5 com wire-o, capa em tons de rosa'},
+ {id:'flores-cores',n:'Meus Dias com Deus · Flores e Cores',t:'anotar',f:5,sobre:'Para anotar enquanto lê a Bíblia: plano para ler a Bíblia inteira em 365 dias, com espaço para anotar o que aprendeu. Tem versão católica e evangélica.',d:'Leitura da Bíblia em 365 dias, capa personalizada com nome'}];
+function telaDevocional(){
+ return `<div class="trilha"><button data-setor="festa">Início</button>›<span>Devocionais e agendas</span></div>
+ <h2 class="sec-t">Devocionais e agendas</h2><p class="sec-s">Encadernados aqui no ateliê: capa dura, wire-o e miolo em papel offset. Toque na foto para ver maior.</p>
+ <div class="tipos">${Object.entries(TIPOS).filter(([k])=>DEV.some(d=>d.t===k)).map(([,v])=>v).map(([e,n,x])=>`<p><b>${e} ${n}</b> · ${x}</p>`).join('')}</div>
+ <div class="devs">${DEV.map(d=>`<article class="prod"><div class="pfotos">${Array.from({length:d.f},(_,i)=>`<img src="img/d/${d.id}-${i+1}.jpg" alt="${esc(d.n)}" loading="lazy">`).join('')}</div><p class="fcont">📷 ${d.f} fotos · arraste para o lado e veja por dentro</p><div>${d.t?`<span class="ttag">${TIPOS[d.t][0]} ${TIPOS[d.t][1]}</span>`:''}<h3>${esc(d.n)}</h3>${d.sobre?`<p class="desc">${esc(d.sobre)}</p>`:''}<p class="desc">${esc(d.d)}</p></div>
+ <div class="linha"><div class="preco"${d.v?'':' style="font-size:18px"'}>${d.v?R(d.v):'Preço no WhatsApp'}</div><a class="add" style="text-decoration:none" href="https://wa.me/${CFG.whats}?text=${encodeURIComponent('Oi! Vim pelo catálogo e quero o '+d.n+'.')}">Quero este</a></div></article>`).join('')}</div>
+ <p class="sec-s" style="margin-top:16px">Quer com o seu nome na capa ou outro modelo? Chame a gente no WhatsApp.</p>`}
+function telaSetor(id){if(id==='devocional')return telaDevocional();const s=SETORES.find(x=>x.id===id);
+ return `<div class="trilha"><button data-setor="festa">Início</button>›<span>${esc(s.n)}</span></div>
+ <div class="embreve" style="--c:${s.c}"><h2 class="sec-t">${esc(s.n)}</h2><p class="sec-s">${esc(s.d)}</p>
+ ${s.sub?`<div class="subs">${s.sub.map(([e,n,x])=>`<a style="--c:${s.c}" href="https://wa.me/${CFG.whats}?text=${encodeURIComponent(n==='Comercial'?'Oi! Vim pelo catálogo e quero rótulos com o nome da minha loja.':'Oi! Vim pelo catálogo e quero adesivos de '+n.toLowerCase()+'.')}"><span class="e">${e}</span>${n}<small style="font-weight:500;font-size:11.5px;opacity:.92">${x}</small></a>`).join('')}</div>`:''}
+ ${s.id==='adesivos'?`<h3 style="margin:18px 0 4px">🏷️ Rótulos comerciais · redondos ou quadrados</h3><p class="sec-s">Exemplos de marcas fictícias: fazemos com o nome, as cores e o logo da sua loja. Toque para ver maior.</p><div class="pfotos">${[1,2,3,4,5,6].map(i=>`<img src="img/ade/rotulo-${i}.jpg" alt="Exemplo de rótulo" loading="lazy">`).join('')}</div><p class="fcont">📷 6 exemplos · arraste para o lado</p><a class="add" style="display:block;text-align:center;text-decoration:none;margin-bottom:14px" href="https://wa.me/${CFG.whats}?text=${encodeURIComponent('Oi! Vim pelo catálogo e quero um rótulo assim com o nome da minha loja.')}">Quero um assim com a minha marca</a>`:''}
+ <p class="tag-breve">Esta vitrine está sendo montada</p><p class="sec-s">Já dá para encomendar: chame a gente no WhatsApp e montamos o seu pedido.</p>
+ <a class="final" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/${CFG.whats}?text=${encodeURIComponent('Oi! Vim pelo catálogo e quero saber de '+s.n.toLowerCase()+'.')}">Encomendar pelo WhatsApp</a></div>`}
+function abas(at){$('#abas').innerHTML=`<div class="wrap">${SETORES.map(s=>`<button data-setor="${s.id}" style="--c:${s.c}" aria-current="${s.id===at}"><span class="e">${s.e}</span>${esc(s.a)}${s.on||s.vit?'':'<i>em breve</i>'}</button>`).join('')}</div>`}
+function rota(){
+ const h=location.hash.slice(1);let html;
+ if(h.startsWith('pedido-')){importaHash(h);history.replaceState(null,'',location.pathname);abreCarrinho();html=telaInicio()}
+ else if(h.startsWith('tema-')&&temaDe(h.slice(5)))html=telaTema(h.slice(5));
+ else if(h.startsWith('oc-')&&OCAS.find(o=>o.id===h.slice(3)))html=telaOcasiao(h.slice(3));
+ else if(h==='videos')html=telaVideos();
+ else if(h.startsWith('grupo-')&&GRUPOS.find(x=>x.id===h.slice(6)))html=telaGrupo(h.slice(6));
+ else if(h.startsWith('peca-')&&prodDe(h.slice(5)))html=telaPeca(h.slice(5));
+ else if(h.startsWith('setor-')&&SETORES.find(x=>x.id===h.slice(6)&&(!x.on||x.vit)))html=telaSetor(h.slice(6));
+ else html=telaInicio();
+ abas(h.startsWith('setor-')?h.slice(6):'festa');document.body.classList.toggle('nofesta',!!h&&h!=='inicio');
+ $('#vista').innerHTML=html;
+ if(S.foco){const c=S.foco;S.foco=null;setTimeout(()=>{const a=document.querySelector('.prod[data-c="'+c+'"]');if(a){a.scrollIntoView({block:'start'});window.scrollBy(0,-150);a.classList.add('foco')}},60)}atualizaQtd()}
+const ir=h=>{if(location.hash==='#'+h)rota();else location.hash=h;window.scrollTo({top:$('#vista').offsetTop-70,behavior:'smooth'})};
+
+/* ---------- carrinho ---------- */
+const PIXCFG={chave:'dce91a15-0969-49c5-8d06-183ed33cbf28',nome:'GEICE ZUZA DE OLIVEIRA',cidade:'SAO PAULO'};
+const emv=(id,v)=>id+String(v.length).padStart(2,'0')+v;
+function crc16(t){let c=0xFFFF;for(let i=0;i<t.length;i++){c^=t.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
+function pixPayload(valor,txid){const p=emv('00','01')+emv('26',emv('00','br.gov.bcb.pix')+emv('01',PIXCFG.chave))+emv('52','0000')+emv('53','986')+emv('54',valor.toFixed(2))+emv('58','BR')+emv('59',PIXCFG.nome)+emv('60',PIXCFG.cidade)+emv('62',emv('05',txid.replace(/[^A-Za-z0-9]/g,'').slice(0,25)))+'6304';return p+crc16(p)}
+function qrSvg(t){const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:5,margin:2,scalable:true})}
+const totais=()=>{const sub=C.reduce((s,i)=>s+i.v,0);const pix=sub*(1-CFG.pixPct/100);return{sub,pix}};
+const temExc=()=>C.some(i=>i.exc);
+function atualizaQtd(){$('#qtdCarrinho').textContent=C.length}
+function abreCarrinho(){$('#gaveta').classList.add('on');desenhaCarrinho()}
+const fechaCarrinho=()=>$('#gaveta').classList.remove('on');
+let F={nome:'',idade:'',cliente:'',entrega:'retirada',cep:'',pag:'pix',obs:''};
+try{Object.assign(F,JSON.parse(localStorage.getItem('az-cat-form')||'{}'))}catch(e){}
+const salvaF=()=>{try{localStorage.setItem('az-cat-form',JSON.stringify(F))}catch(e){}};
+
+function desenhaCarrinho(){
+ const b=$('#corpoCarrinho');
+ if(!C.length){try{localStorage.removeItem('az-cat-cod')}catch(e){}b.innerHTML='<p class="vazio">Seu carrinho está vazio. Escolha um tema e adicione as peças.</p><button class="sec2" data-fechar>Ver temas</button>';return}
+ const {sub,pix}=totais(),falta=CFG.parcelaMin-sub,prazo=temExc()?CFG.prazoExc:CFG.prazoCat,data=diasUteis(prazo);
+ const total=sub;
+ b.innerHTML=`${C.map((i,k)=>`<div class="item"><div><b>${esc(i.n)}</b><br><small>${esc(temaDe(i.t)?.n||'')} · ${esc((p=>p?qtdTxt(p,i.q):i.q+' '+i.u)(prodDe(i.c)))}${i.exc?' · arte exclusiva':''}</small></div><div style="text-align:right">${R(i.v)}<br><button data-del="${k}">Remover</button></div></div>`).join('')}
+ ${falta>0?`<div class="aviso" style="margin-top:12px">Faltam <b>${R(falta)}</b> para parcelar em 2x sem juros no cartão.</div>`:`<div class="aviso" style="margin-top:12px">Seu pedido pode ser parcelado em <b>2x de ${R(sub/2)}</b> sem juros.</div>`}
+ <div class="bloco"><h3>Personalização</h3>
+ <label class="campo">Nome da criança (como vai na arte)<input id="fNome" value="${esc(F.nome)}" autocomplete="off" placeholder="Ex.: Maria Eduarda"></label>
+ <label class="campo">Idade<input id="fIdade" value="${esc(F.idade)}" autocomplete="off" placeholder="Ex.: 3 anos"></label>
+ <label class="campo">Seu nome<input id="fCliente" value="${esc(F.cliente)}" autocomplete="name"></label></div>
+ <div class="bloco"><h3>Entrega</h3><div class="opcoes">
+ <label><input type="radio" name="ent" value="retirada" ${F.entrega==='retirada'?'checked':''}><span><b>Retirar no ateliê</b><small>Grátis</small></span></label>
+ <label><input type="radio" name="ent" value="uber" ${F.entrega==='uber'?'checked':''}><span><b>Uber ou motoboy</b><small>Você chama e paga a corrida; a gente avisa quando estiver pronto</small></span></label>
+ <label><input type="radio" name="ent" value="envio" ${F.entrega==='envio'?'checked':''}><span><b>Envio (Correios ou transportadora)</b><small>Cotamos o frete pelo seu CEP antes do pagamento</small></span></label></div>
+ ${F.entrega==='envio'?`<label class="campo">CEP<input id="fCep" inputmode="numeric" value="${esc(F.cep)}" placeholder="00000-000"></label>`:''}</div>
+ <div class="bloco"><h3>Pagamento</h3><div class="opcoes">
+ <label><input type="radio" name="pag" value="pix" ${F.pag==='pix'?'checked':''}><span><b>Pix</b><small>Pague no Pix e ganhe ${CFG.pixPct}% de desconto na hora do pagamento</small></span></label>
+ <label><input type="radio" name="pag" value="cartao" ${F.pag==='cartao'?'checked':''}><span><b>Cartão${sub>=CFG.parcelaMin?' em até 2x sem juros':''}</b><small>${R(sub)} · enviamos o link seguro do Mercado Pago</small></span></label></div></div>
+ <label class="campo" style="margin-top:14px">Observação (opcional)<textarea id="fObs" rows="2">${esc(F.obs)}</textarea></label>
+ <div class="bloco"><div class="tot"><div><span>Produtos</span><span>${R(sub)}</span></div><div><span>Frete</span><span>${F.entrega==='envio'?'a cotar':'grátis'}</span></div><div class="g"><span>Total</span><span>${R(total)}</span></div>${F.pag==='pix'?`<div class="pix"><span>Pagando no Pix (${CFG.pixPct}% off)</span><span>${R(pix)}</span></div>`:''}</div>
+ ${F.pag==='pix'?(F.entrega==='envio'?`<div class="aviso">Pix: assim que mandarmos o valor do frete no WhatsApp, você paga o total com ${CFG.pixPct}% de desconto nos produtos.</div>`:(()=>{const cod=codigo(),pl=pixPayload(+pix.toFixed(2),cod);return `<div class="pagpix"><h3>Pague agora no Pix</h3><p>Valor com ${CFG.pixPct}% de desconto: <b>${R(pix)}</b></p><div class="qr">${qrSvg(pl)}</div><p class="mini">Abra o app do seu banco, escolha Pix copia e cola (ou leia o QR Code) e confira o valor.</p><button class="final" id="copiarPix" data-pix="${esc(pl)}">Copiar código Pix</button><p class="mini">Pedido <b>${cod}</b> · depois de pagar, toque em <b>Finalizar pelo WhatsApp</b> e mande o comprovante.</p></div>`})()):''}
+ <div class="aviso">Pronto para ${F.entrega==='envio'?'postar':'retirar'} até <b>${dataBR(data)}</b> (${prazo} dias úteis depois do pagamento${temExc()?', com arte exclusiva':''}).</div>
+ <button class="final" id="finalizar">Finalizar pelo WhatsApp</button>
+ <button class="sec2" id="copiarLink">Copiar link deste pedido</button></div>`;
+}
+
+function codigo(){let c=null;try{c=localStorage.getItem('az-cat-cod')}catch(e){}if(c)return c;c=novoCodigo();try{localStorage.setItem('az-cat-cod',c)}catch(e){}return c}
+function novoCodigo(){const d=new Date();return 'AZ'+(''+d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.random().toString(36).slice(2,6).toUpperCase()}
+function mensagem(){
+ const {sub,pix}=totais(),prazo=temExc()?CFG.prazoExc:CFG.prazoCat,cod=codigo();
+ const ent={retirada:'Retirada no ateliê (grátis)',uber:'Uber/motoboy por conta da cliente',envio:'Envio: cotar frete para o CEP '+(F.cep||'(informar)')}[F.entrega];
+ const l=['Olá! Quero fechar este pedido do catálogo AZ.','','Pedido '+cod,...C.map(i=>`• ${prodDe(i.c)?.ni||i.n} · ${temaDe(i.t)?.n||''} · ${(p=>p?qtdTxt(p,i.q):i.q+' '+i.u)(prodDe(i.c))}${i.exc?' · ARTE EXCLUSIVA':''} · ${R(i.v)}`),'',
+  'Nome: '+(F.nome||'(sem nome)'),'Idade: '+(F.idade||'(sem idade)'),'Cliente: '+(F.cliente||''),'Entrega: '+ent,
+  'Pagamento: '+(F.pag==='pix'?(F.entrega==='envio'?`Pix depois do frete (produtos ${R(sub)}; com ${CFG.pixPct}% off: ${R(pix)})`:`Pix de ${R(pix)} pelo catálogo (com ${CFG.pixPct}% off) · segue o comprovante`):`Cartão (${R(sub)}${sub>=CFG.parcelaMin?', até 2x':''})`),
+  'Prazo: até '+dataBR(diasUteis(prazo))+' ('+prazo+' dias úteis após o pagamento)'];
+ if(F.obs)l.push('Obs.: '+F.obs);
+  return l.join('\n')}
+function linkPedido(){return location.href.split('#')[0]+'#pedido-'+C.map(i=>i.t+'~'+i.c+'~'+i.q+(i.exc?'~x':'')).join('--').replace(/~/g,'-')}
+function importaHash(h){
+ const parts=h.slice(7).split('--'),novos=[];
+ for(const s of parts){const m=s.match(/^(.+)-(P\d{4})-(\d+)(-x)?$/);if(!m)continue;const p=prodDe(m[2]),t=temaDe(m[1]);if(!p||!t)continue;const e=p.e.find(x=>x[0]==m[3]);if(!e)continue;novos.push({c:p.c,n:p.n,t:t.id,q:e[0],u:p.u,v:e[1],exc:!!m[4]})}
+ if(novos.length){C=novos;salva();toast('Pedido montado para você 💗')}}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',ev=>{const im=ev.target.closest('.pfotos img');if(!im)return;
+ const l=[...im.parentElement.querySelectorAll('img')],i=l.indexOf(im),z=document.createElement('div');z.className='zoom';
+ z.innerHTML=`<div class="zfotos">${l.map(x=>`<img src="${x.src}" alt="">`).join('')}</div><button>Fechar ✕</button><p>${l.length>1?'Arraste para o lado para ver as outras fotos':'Toque fora da foto para fechar'}</p>`;
+ document.body.appendChild(z);const zf=z.querySelector('.zfotos');zf.scrollLeft=i*zf.clientWidth;
+ z.addEventListener('click',e=>{if(e.target.tagName!=='IMG')z.remove()});
+ document.addEventListener('keydown',function k(e){if(e.key==='Escape'){z.remove();document.removeEventListener('keydown',k)}})});
+document.addEventListener('click',ev=>{
+ const el=ev.target.closest('button,[data-fechar]');if(!el)return;
+ if(el.matches('[data-fechar]')){fechaCarrinho();return}
+ if(el.id==='abrirCarrinho'){abreCarrinho();return}
+ if(el.dataset.oc){ir('oc-'+el.dataset.oc);return}
+ if(el.dataset.tema){S.foco=el.dataset.foco||null;ir('tema-'+el.dataset.tema);return}
+ if(el.hasAttribute('data-vermais')){const ms=[...document.querySelectorAll('.temas .tema.mais')];ms.slice(0,24).forEach(b=>b.classList.remove('mais'));const r=ms.length-24;if(r>0)el.textContent=`Ver mais temas (${r})`;else el.remove();return}
+ if(el.dataset.vid){abreVideo(el.dataset.vid);return}
+ if(el.dataset.grupo){ir('grupo-'+el.dataset.grupo);return}
+ if(el.dataset.peca){ir('peca-'+el.dataset.peca);return}
+ if(el.dataset.ir){ir(el.dataset.ir);return}
+ if(el.dataset.setor){ir(el.dataset.setor==='festa'?'inicio':'setor-'+el.dataset.setor);return}
+ const card=el.closest('.prod');
+ if(card&&el.dataset.q!==undefined){S.sel[card.dataset.c]=+el.dataset.q;card.outerHTML=cardProd(prodDe(card.dataset.c));return}
+ if(card&&el.hasAttribute('data-add')){const p=prodDe(card.dataset.c),[q,v]=p.e[S.sel[p.c]??0],exc=!!S.exc[p.c];
+  const ja=C.find(i=>i.c===p.c&&i.t===S.tema&&!!i.exc===exc);
+  if(ja){const soma=ja.q+q,tier=p.e.find(x=>x[0]===soma);
+   if(tier){const antes=ja.v+v;ja.q=soma;ja.v=tier[1];salva();atualizaQtd();toast('Juntamos: '+qtdG(p,soma)+' por '+R(tier[1])+(antes>tier[1]?' (economia de '+R(antes-tier[1])+')':''));return}
+   toast('Já está no carrinho: troque a quantidade lá');return}
+  C.push({c:p.c,n:p.n,t:S.tema,q,u:p.u,v,exc});salva();atualizaQtd();toast(p.n+' adicionado');return}
+ if(el.dataset.del!==undefined){C.splice(+el.dataset.del,1);salva();atualizaQtd();desenhaCarrinho();return}
+ if(el.id==='finalizar'){if(!F.nome&&!confirmaSemNome())return;location.href='https://wa.me/'+CFG.whats+'?text='+encodeURIComponent(mensagem());return}
+ if(el.id==='copiarPix'){navigator.clipboard?.writeText(el.dataset.pix).then(()=>toast('Código Pix copiado'),()=>toast('Não consegui copiar'));return}
+ if(el.id==='copiarLink'){navigator.clipboard?.writeText(linkPedido()).then(()=>toast('Link copiado'),()=>toast('Não consegui copiar'));return}
+});
+let avisouSemNome=false;
+function confirmaSemNome(){if(avisouSemNome)return true;avisouSemNome=true;toast('Sem nome? O pedido vai sem personalizar. Toque de novo para confirmar.');$('#fNome')?.focus();return false}
+document.addEventListener('change',ev=>{
+ const el=ev.target;
+ if(el.matches('[data-exc]')){S.exc[el.closest('.prod').dataset.c]=el.checked;return}
+ if(el.name==='ent'){F.entrega=el.value;salvaF();desenhaCarrinho();return}
+ if(el.name==='pag'){F.pag=el.value;salvaF();desenhaCarrinho();return}});
+document.addEventListener('input',ev=>{
+ const m={fNome:'nome',fIdade:'idade',fCliente:'cliente',fCep:'cep',fObs:'obs'}[ev.target.id];if(m){F[m]=ev.target.value;salvaF()}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')fechaCarrinho()});
+window.addEventListener('hashchange',rota);
+rota();
+}
+</script>
+</body>
+</html>
