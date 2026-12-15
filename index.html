@@ -78,7 +78,7 @@ button{cursor:pointer}
 .vidcard img{aspect-ratio:9/16!important;object-fit:cover}
 .marca{display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;text-align:left;color:inherit;cursor:pointer;flex:1;min-width:0}
 .marca span{display:flex;flex-direction:column}
-.slide{position:relative;margin-top:22px;border-radius:22px;overflow:hidden;aspect-ratio:16/10;background:#F3E6FA;box-shadow:0 6px 20px rgba(94,42,132,.15)}
+.slide{position:relative;margin-top:4px;border-radius:22px;overflow:hidden;aspect-ratio:16/10;background:#F3E6FA;box-shadow:0 6px 20px rgba(94,42,132,.15)}
 .slide .sl{position:absolute;inset:0;opacity:0;transition:opacity .8s;border:0;padding:0;background:var(--c,#6B2D8F);cursor:pointer;width:100%;text-align:left}
 .slide .sl.on{opacity:1;z-index:1}
 .slide .sl img{width:100%;height:100%;object-fit:cover;display:block}
@@ -86,6 +86,7 @@ button{cursor:pointer}
 .slide .sl .tx b{display:block;font:700 20px Fraunces,serif}.slide .sl .tx small{font-size:13px;opacity:.95}
 .slide .sl .big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:84px}
 .slide .dots{position:absolute;z-index:2;top:10px;right:12px;display:flex;gap:5px}.slide .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55)}.slide .dots i.on{background:#fff}
+.intro{margin:16px 0 22px}.intro h1{font:700 24px/1.15 Fraunces,serif;color:#5E2A84;margin:0 0 6px}.intro h1 span{color:var(--mag)}.intro p{margin:0 0 10px;color:var(--soft);font-size:15px}.intro .selos{display:flex;flex-wrap:wrap;gap:6px}.intro .selos span{font-size:12.5px;font-weight:600;border:1.5px solid #D9B8EC;color:#5E2A84;border-radius:999px;padding:4px 10px;background:#fff}
 .vidhome{display:flex;gap:14px;align-items:center;width:100%;margin-top:22px;padding:12px;border-radius:22px;border:0;background:linear-gradient(120deg,#5E2A84,#9B6BC4);color:#fff;text-align:left}
 .vidhome .ico{flex:0 0 58px;height:58px;border-radius:50%;background:#fff;color:#5E2A84;display:grid;place-items:center;font-size:24px;padding-left:4px;box-shadow:0 4px 12px #0003}
 .vidhome b{display:block;font-family:Fraunces,serif;font-size:19px;line-height:1.15}.vidhome small{opacity:.9}
@@ -336,9 +337,10 @@ const slideHome=()=>`<div class="slide" id="slide">${SLIDES.map(([st,img,t,x,e,c
 let slideT;function rodaSlide(){clearInterval(slideT);let k=0;slideT=setInterval(()=>{const el=document.getElementById('slide');if(!el){clearInterval(slideT);return}const ss=el.querySelectorAll('.sl'),ds=el.querySelectorAll('.dots i');ss[k].classList.remove('on');k=(k+1)%ss.length;ss[k].classList.add('on');ds.forEach((d,i)=>d.classList.toggle('on',i===k%4))},3500)}
 function telaInicio(){
  S.oc=null;S.tema=null;
- return `<h2 class="sec-t">O que você procura?</h2><p class="sec-s">Comece por aqui: toque na linha de produtos.</p>
+ return `${slideHome()}<div class="intro"><h1>Papelaria personalizada <span>feita com carinho</span></h1><p>Festa, devocionais, escola e adesivos com o seu nome.</p><div class="selos"><span>Arte de catálogo em até 3 dias úteis</span><span>5% off no Pix</span><span>2x sem juros acima de R$ 100</span></div></div>
+ <h2 class="sec-t">O que você procura?</h2><p class="sec-s">Comece por aqui: toque na linha de produtos.</p>
  <div class="linhas">${SETORES.map(s=>`<button class="linha-b${s.img?' com-foto':''}" data-setor="${s.id}" style="--c:${s.c}${s.img?`;--f:url(${s.img})`:''}">${s.img?'':`<span class="e">${s.e}</span>`}<b>${esc(s.n)}</b><small>${s.on||s.vit?'Aberto agora':'Em breve'}</small></button>`).join('')}</div>
- ${slideHome()}${blocoFaq()}`}
+ ${blocoFaq()}`}
 function telaFesta(){
  S.oc=null;S.tema=null;
  return `<div class="trilha"><button data-ir="inicio">Início</button>›<span>Festa</span></div>
@@ -417,7 +419,7 @@ function rota(){
  else if(h.startsWith('setor-')&&SETORES.find(x=>x.id===h.slice(6)&&(!x.on||x.vit)))html=telaSetor(h.slice(6));
  else html=telaInicio();
  const emFesta=h==='festa'||/^(tema-|oc-|grupo-|peca-)/.test(h),home=!h||h==='inicio';
- abas(h.startsWith('setor-')?h.slice(6):emFesta?'festa':null);document.body.classList.toggle('nofesta',!(home||h==='festa'));
+ abas(h.startsWith('setor-')?h.slice(6):emFesta?'festa':null);document.body.classList.toggle('nofesta',h!=='festa');
  $('#heroT').innerHTML=home?'Papelaria personalizada <span class="gold">feita com carinho</span>':'Qual é a sua <span class="gold">festa</span>?';
  $('#heroP').textContent=home?'Festa, devocionais, escola e adesivos com o seu nome. Escolha abaixo o que você procura.':'Escolha a ocasião, o tema e as peças. A arte já está pronta: você só manda o nome e a idade, e a gente produz rapidinho.';
  $('#vista').innerHTML=html;if(document.getElementById('slide'))rodaSlide();
