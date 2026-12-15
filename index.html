@@ -76,6 +76,16 @@ button{cursor:pointer}
 .vid-b{display:block;width:100%;margin:-2px 0 10px;padding:10px;border-radius:14px;border:1.5px dashed #9B6BC4;background:#F6EEFB;color:#5E2A84;font-weight:800;font-size:14px}
 .play{position:relative;display:block}.play i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:34px;color:#fff;text-shadow:0 2px 10px #0008}
 .vidcard img{aspect-ratio:9/16!important;object-fit:cover}
+.marca{display:flex;align-items:center;gap:10px;border:0;background:none;padding:0;text-align:left;color:inherit;cursor:pointer;flex:1;min-width:0}
+.marca span{display:flex;flex-direction:column}
+.slide{position:relative;margin-top:22px;border-radius:22px;overflow:hidden;aspect-ratio:16/10;background:#F3E6FA;box-shadow:0 6px 20px rgba(94,42,132,.15)}
+.slide .sl{position:absolute;inset:0;opacity:0;transition:opacity .8s;border:0;padding:0;background:var(--c,#6B2D8F);cursor:pointer;width:100%;text-align:left}
+.slide .sl.on{opacity:1;z-index:1}
+.slide .sl img{width:100%;height:100%;object-fit:cover;display:block}
+.slide .sl .tx{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;background:linear-gradient(transparent,rgba(45,15,60,.78));color:#fff}
+.slide .sl .tx b{display:block;font:700 20px Fraunces,serif}.slide .sl .tx small{font-size:13px;opacity:.95}
+.slide .sl .big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:84px}
+.slide .dots{position:absolute;z-index:2;top:10px;right:12px;display:flex;gap:5px}.slide .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55)}.slide .dots i.on{background:#fff}
 .vidhome{display:flex;gap:14px;align-items:center;width:100%;margin-top:22px;padding:12px;border-radius:22px;border:0;background:linear-gradient(120deg,#5E2A84,#9B6BC4);color:#fff;text-align:left}
 .vidhome .ico{flex:0 0 58px;height:58px;border-radius:50%;background:#fff;color:#5E2A84;display:grid;place-items:center;font-size:24px;padding-left:4px;box-shadow:0 4px 12px #0003}
 .vidhome b{display:block;font-family:Fraunces,serif;font-size:19px;line-height:1.15}.vidhome small{opacity:.9}
@@ -94,8 +104,7 @@ button{cursor:pointer}
 .voltar{border:0;background:none;color:var(--mag);font-weight:700;padding:10px 0;min-height:44px}
 </style>
 <header class="top"><div class="wrap">
-<img src="img/logo.png" alt="AZ Criativa Papel e Festa">
-<div><b>AZ Criativa</b><small>Papel &amp; Festa · catálogo</small></div>
+<button class="marca" data-ir="inicio" aria-label="Voltar ao início"><img src="img/logo.png" alt="AZ Criativa Papel e Festa"><span><b>AZ Criativa</b><small>Papel &amp; Festa · catálogo</small></span></button>
 <button class="cartbtn" id="abrirCarrinho" aria-label="Ver carrinho">Carrinho <span id="qtdCarrinho">0</span></button>
 </div><nav class="abas" id="abas" aria-label="Linhas de produto"></nav></header>
 
@@ -320,17 +329,23 @@ function telaVideos(){return `<div class="trilha"><button data-ir="inicio">Iníc
  <h2 class="sec-t">O que cabe na minha lembrancinha?</h2><p class="sec-s">A gente enche cada peça com docinhos de verdade, para você ver quanto cabe. Toque na peça e assista.</p>
  <div class="pecas">${Object.entries(VIDS).map(([k,n])=>`<button class="peca vidcard" data-vid="${k}"><span class="play"><img src="v/${k}.jpg" alt="" loading="lazy"><i>▶</i></span><b>${esc(n)}</b></button>`).join('')}</div>`}
 function abreVideo(k){const z=document.createElement('div');z.className='zoom';z.innerHTML=`<div class="zfotos" style="align-items:center;justify-content:center"><video src="v/${k}.mp4" poster="v/${k}.jpg" controls autoplay playsinline style="max-height:82vh;max-width:100%;border-radius:16px"></video></div><button>Fechar ✕</button><p>${esc(VIDS[k])}</p>`;document.body.appendChild(z);z.addEventListener('click',e=>{if(e.target.tagName!=='VIDEO')z.remove()})}
+const SLIDES=[['festa','img/safari-rosa-capa.jpg','Kits de festa','Lembrancinhas com o tema da sua festa'],['devocional','img/d/curadas-1.jpg','Devocionais','Encadernados no ateliê, com capa personalizada'],['escola',null,'Escolar','Etiquetas e agendas com o nome da criança · em breve','🎒','#A774C9'],['adesivos','img/ade/rotulo-1.jpg','Adesivos','Rótulos com o nome da sua loja'],
+ ['festa','img/safari-rosa.jpg','Kits de festa','Caixinhas, sacolas e centro de mesa'],['devocional','img/d/homem-honra-1.jpg','Devocionais','Veja a capa e o miolo antes de comprar'],['escola',null,'Escolar','Etiquetas para material e roupa · em breve','✏️','#9B6BC4'],['adesivos','img/ade/rotulo-2.jpg','Adesivos','Escolar, festa e comercial'],
+ ['festa','img/t/T00014.jpg','Kits de festa','Mais de 150 temas com arte pronta'],['devocional','img/d/lacos-rosas-1.jpg','Devocionais','Para anotar, orar e guardar'],['escola',null,'Escolar','Em breve no catálogo','📚','#B87ACB'],['adesivos','img/ade/rotulo-5.jpg','Adesivos','Fazemos com a sua marca']];
+const slideHome=()=>`<div class="slide" id="slide">${SLIDES.map(([st,img,t,x,e,c],k)=>`<button class="sl${k?'':' on'}" data-setor="${st}" style="--c:${c||'#6B2D8F'}">${img?`<img src="${img}" alt="" loading="${k<4?'eager':'lazy'}">`:`<span class="big">${e}</span>`}<span class="tx"><b>${esc(t)}</b><small>${esc(x)}</small></span></button>`).join('')}<div class="dots">${['festa','devocional','escola','adesivos'].map((_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</div></div>`;
+let slideT;function rodaSlide(){clearInterval(slideT);let k=0;slideT=setInterval(()=>{const el=document.getElementById('slide');if(!el){clearInterval(slideT);return}const ss=el.querySelectorAll('.sl'),ds=el.querySelectorAll('.dots i');ss[k].classList.remove('on');k=(k+1)%ss.length;ss[k].classList.add('on');ds.forEach((d,i)=>d.classList.toggle('on',i===k%4))},3500)}
 function telaInicio(){
  S.oc=null;S.tema=null;
  return `<h2 class="sec-t">O que você procura?</h2><p class="sec-s">Comece por aqui: toque na linha de produtos.</p>
  <div class="linhas">${SETORES.map(s=>`<button class="linha-b${s.img?' com-foto':''}" data-setor="${s.id}" style="--c:${s.c}${s.img?`;--f:url(${s.img})`:''}">${s.img?'':`<span class="e">${s.e}</span>`}<b>${esc(s.n)}</b><small>${s.on||s.vit?'Aberto agora':'Em breve'}</small></button>`).join('')}</div>
- <button class="vidhome" data-ir="videos"><span class="ico">▶</span><span><b>O que cabe na minha lembrancinha?</b><small>Clique aqui e assista aos vídeos</small></span></button>
- <button class="vidhome" data-ir="montar" style="margin-top:10px"><span class="ico">🛠️</span><span><b>Como montar meu kit?</b><small>Aulas de montagem passo a passo</small></span></button>${blocoFaq()}`}
+ ${slideHome()}${blocoFaq()}`}
 function telaFesta(){
  S.oc=null;S.tema=null;
  return `<div class="trilha"><button data-ir="inicio">Início</button>›<span>Festa</span></div>
  <h2 class="sec-t">Qual é a ocasião?</h2><p class="sec-s">Toque no tipo de festa e veja os temas que combinam.</p>
  <div class="grade">${OCAS.map(o=>`<button class="opc${o.ideia?' ideia':''}" data-oc="${o.id}"><span class="ic" style="background:${o.c}">${esc(o.n[0])}</span><b>${esc(o.n)}</b><small>${esc(o.s)}</small></button>`).join('')}</div>
+ <button class="vidhome" data-ir="videos"><span class="ico">▶</span><span><b>O que cabe na minha lembrancinha?</b><small>Clique aqui e assista aos vídeos</small></span></button>
+ <button class="vidhome" data-ir="montar" style="margin-top:10px"><span class="ico">🛠️</span><span><b>Como montar meu kit?</b><small>Aulas de montagem passo a passo</small></span></button>
  <h2 class="sec-t" style="margin-top:28px">Ver por produto</h2><p class="sec-s">Quer só sacolinha, só caixinha? Escolha aqui.</p>
  <div class="pecas">${GRUPOS.map(G=>{const f=(GER[G.f]||[])[0];return `<button class="peca grupo-b" data-grupo="${G.id}" style="--c:${G.c}">${f?`<img src="${f}" alt="" loading="lazy">`:''}<b>${esc(G.n)}</b><small>${P.filter(p=>p.g===G.g).length} modelos · ${TEMAS.length} temas</small></button>`}).join('')}</div>
  <button class="vidhome" data-setor="adesivos" style="margin-top:14px"><span class="ico">✨</span><span><b>Só precisa do adesivo da festa?</b><small>Veja os adesivos personalizados</small></span></button>
@@ -405,7 +420,7 @@ function rota(){
  abas(h.startsWith('setor-')?h.slice(6):emFesta?'festa':null);document.body.classList.toggle('nofesta',!(home||h==='festa'));
  $('#heroT').innerHTML=home?'Papelaria personalizada <span class="gold">feita com carinho</span>':'Qual é a sua <span class="gold">festa</span>?';
  $('#heroP').textContent=home?'Festa, devocionais, escola e adesivos com o seu nome. Escolha abaixo o que você procura.':'Escolha a ocasião, o tema e as peças. A arte já está pronta: você só manda o nome e a idade, e a gente produz rapidinho.';
- $('#vista').innerHTML=html;
+ $('#vista').innerHTML=html;if(document.getElementById('slide'))rodaSlide();
  if(S.foco){const c=S.foco;S.foco=null;setTimeout(()=>{const a=document.querySelector('.prod[data-c="'+c+'"]');if(a){a.scrollIntoView({block:'start'});window.scrollBy(0,-150);a.classList.add('foco')}},60)}atualizaQtd()}
 const ir=h=>{if(location.hash==='#'+h)rota();else location.hash=h;window.scrollTo({top:$('#vista').offsetTop-70,behavior:'smooth'})};
 
