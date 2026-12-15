@@ -134,8 +134,8 @@ button{cursor:pointer}
 .subs a .e{font-size:26px}
 </style>
 <section class="hero"><div class="wrap">
-<h1>Qual é a sua <span class="gold">festa</span>?</h1>
-<p>Escolha a ocasião, o tema e as peças. A arte já está pronta: você só manda o nome e a idade, e a gente produz rapidinho.</p>
+<h1 id="heroT">Qual é a sua <span class="gold">festa</span>?</h1>
+<p id="heroP">Escolha a ocasião, o tema e as peças. A arte já está pronta: você só manda o nome e a idade, e a gente produz rapidinho.</p>
 <div class="selos"><span>Arte de catálogo em até 3 dias úteis</span><span>5% off pagando no Pix</span><span>2x sem juros acima de R$ 100</span></div>
 </div></section>
 
@@ -278,14 +278,14 @@ const qtdS=(p,q)=>p.par?`${q} ${p.par[0]} + ${q} ${p.par[1]}`:p.pk?`${q} de cada
 const qtdTxt=(p,q)=>qtdG(p,q)+(qtdS(p,q)?` (${qtdS(p,q)})`:'');
 const aPartir=p=>p.cons?'Preço sob consulta':`a partir de ${R(p.e[0][1])} (${qtdG(p,p.e[0][0])})`;
 function telaGrupo(id){const G=GRUPOS.find(x=>x.id===id);
- return `<div class="trilha"><button data-ir="inicio">Início</button>›<span>${esc(G.n)}</span></div>
+ return `<div class="trilha"><button data-ir="festa">Festa</button>›<span>${esc(G.n)}</span></div>
  <h2 class="sec-t">${esc(G.n)}</h2><p class="sec-s">Escolha a peça e depois o tema.</p>
  <div class="pecas">${P.filter(p=>p.g===G.g).map(p=>{const f=(GER[p.c]||[])[0];return `<button class="peca" data-peca="${p.c}">${f?`<img src="${f}" alt="" loading="lazy">`:'<span class="semfoto">foto em breve</span>'}<b>${esc(p.n)}</b><small>${aPartir(p)}</small><i>${(n=>n?n+' temas com foto':TEMAS.length+' temas')(TEMAS.filter(t=>(FT[t.id]||{})[p.c]).length)} ›</i></button>`}).join('')}</div>`}
 function telaPeca(c){const p=prodDe(c),G=GRUPOS.find(x=>x.g===p.g);
  const com=TEMAS.filter(t=>(FT[t.id]||{})[c]),sem=TEMAS.filter(t=>!(FT[t.id]||{})[c]);
  const cart=(t,u)=>u?`<button class="tema foto" data-tema="${t.id}" data-foco="${c}" data-n="${esc(t.n.toLowerCase())}"><img src="${u}" alt="" loading="lazy"><b>${esc(t.n)}</b></button>`:`<button class="tema chip" data-tema="${t.id}" data-foco="${c}" data-n="${esc(t.n.toLowerCase())}"><b>${esc(t.n)}</b></button>`;
  const ex=(GER[c]||[])[0];
- return `<div class="trilha"><button data-ir="inicio">Início</button>›<button data-grupo="${G.id}">${esc(G.n)}</button>›<span>${esc(p.n)}</span></div>
+ return `<div class="trilha"><button data-ir="festa">Festa</button>›<button data-grupo="${G.id}">${esc(G.n)}</button>›<span>${esc(p.n)}</span></div>
  <h2 class="sec-t">${esc(p.n)}</h2><p class="sec-s">${esc(p.d||'')} · ${aPartir(p)}. Toque no tema que você quer.</p>
  ${ex&&!com.length?`<div class="pfotos" style="max-width:420px"><img src="${ex}" alt=""><span class="pex">foto de exemplo · a arte vem no tema que você escolher</span></div>`:''}
  <input id="busca" class="busca" type="search" placeholder="Procurar tema…" autocomplete="off">
@@ -311,27 +311,31 @@ function telaVideos(){return `<div class="trilha"><button data-ir="inicio">Iníc
 function abreVideo(k){const z=document.createElement('div');z.className='zoom';z.innerHTML=`<div class="zfotos" style="align-items:center;justify-content:center"><video src="v/${k}.mp4" poster="v/${k}.jpg" controls autoplay playsinline style="max-height:82vh;max-width:100%;border-radius:16px"></video></div><button>Fechar ✕</button><p>${esc(VIDS[k])}</p>`;document.body.appendChild(z);z.addEventListener('click',e=>{if(e.target.tagName!=='VIDEO')z.remove()})}
 function telaInicio(){
  S.oc=null;S.tema=null;
- return `<h2 class="sec-t">O que você procura?</h2><p class="sec-s">Toque na linha de produtos.</p>
+ return `<h2 class="sec-t">O que você procura?</h2><p class="sec-s">Comece por aqui: toque na linha de produtos.</p>
  <div class="linhas">${SETORES.map(s=>`<button class="linha-b${s.img?' com-foto':''}" data-setor="${s.id}" style="--c:${s.c}${s.img?`;--f:url(${s.img})`:''}">${s.img?'':`<span class="e">${s.e}</span>`}<b>${esc(s.n)}</b><small>${s.on||s.vit?'Aberto agora':'Em breve'}</small></button>`).join('')}</div>
- <button class="vidhome" data-ir="videos"><span class="ico">▶</span><span><b>O que cabe na minha lembrancinha?</b><small>Clique aqui e assista aos vídeos</small></span></button>
+ <button class="vidhome" data-ir="videos"><span class="ico">▶</span><span><b>O que cabe na minha lembrancinha?</b><small>Clique aqui e assista aos vídeos</small></span></button>${blocoFaq()}`}
+function telaFesta(){
+ S.oc=null;S.tema=null;
+ return `<div class="trilha"><button data-ir="inicio">Início</button>›<span>Festa</span></div>
+ <h2 class="sec-t">Qual é a ocasião?</h2><p class="sec-s">Toque no tipo de festa e veja os temas que combinam.</p>
+ <div class="grade">${OCAS.map(o=>`<button class="opc${o.ideia?' ideia':''}" data-oc="${o.id}"><span class="ic" style="background:${o.c}">${esc(o.n[0])}</span><b>${esc(o.n)}</b><small>${esc(o.s)}</small></button>`).join('')}</div>
  <h2 class="sec-t" style="margin-top:28px">Ver por produto</h2><p class="sec-s">Quer só sacolinha, só caixinha? Escolha aqui.</p>
  <div class="pecas">${GRUPOS.map(G=>{const f=(GER[G.f]||[])[0];return `<button class="peca grupo-b" data-grupo="${G.id}" style="--c:${G.c}">${f?`<img src="${f}" alt="" loading="lazy">`:''}<b>${esc(G.n)}</b><small>${P.filter(p=>p.g===G.g).length} modelos · ${TEMAS.length} temas</small></button>`}).join('')}</div>
- <h2 class="sec-t" style="margin-top:28px">Ou monte a festa por tema: qual a ocasião?</h2><p class="sec-s">Toque na sua festa para ver os temas.</p>
- <div class="grade">${OCAS.map(o=>`<button class="opc${o.ideia?' ideia':''}" data-oc="${o.id}"><span class="ic" style="background:${o.c}">${esc(o.n[0])}</span><b>${esc(o.n)}</b><small>${esc(o.s)}</small></button>`).join('')}</div>
+ <button class="vidhome" data-setor="adesivos" style="margin-top:14px"><span class="ico">✨</span><span><b>Só precisa do adesivo da festa?</b><small>Veja os adesivos personalizados</small></span></button>
  <h2 class="sec-t" style="margin-top:28px">Todos os temas</h2><p class="sec-s">${TEMAS.length} temas com arte pronta. Procure pelo nome:</p>
  <input id="busca" class="busca" type="search" placeholder="Ex.: safari, unicórnio, circo…" autocomplete="off">
- ${gradeTemas(TEMAS)}<p id="nada" class="sec-s" hidden>Não achamos esse tema. Fale com a gente no WhatsApp: fazemos a arte.</p>${blocoFaq()}`}
+ ${gradeTemas(TEMAS)}<p id="nada" class="sec-s" hidden>Não achamos esse tema. Fale com a gente no WhatsApp: fazemos a arte.</p>`}
 
 const gradeTemas=l=>`<div class="temas">${l.map((t,k)=>`<button class="tema${t.f?' foto':''}${k>=12?' mais':''}" data-tema="${t.id}" data-n="${esc(t.n.toLowerCase())}"><img src="${imgT(t)}" alt="" loading="lazy"><b>${esc(t.n)}</b><small>${t.o.map(o=>OCAS.find(x=>x.id===o).n).slice(0,2).join(' · ')}</small></button>`).join('')}</div>${l.length>12?`<button class="vermais" data-vermais>Ver mais temas (${l.length-12})</button>`:''}`;
 
 function telaOcasiao(id){
  const o=OCAS.find(x=>x.id===id);S.oc=id;
- if(o.ideia)return `<div class="trilha"><button data-ir="inicio">Início</button>›<span>${esc(o.n)}</span></div>
+ if(o.ideia)return `<div class="trilha"><button data-ir="festa">Festa</button>›<span>${esc(o.n)}</span></div>
  <h2 class="sec-t">Traga a sua ideia</h2><p class="sec-s">Para casamento, empresas, escolas e creches, adaptamos as nossas peças à sua identidade visual: caixinhas, cartões, adesivos, cards de agradecimento.</p>
  <a class="final" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/${CFG.whats}?text=${encodeURIComponent('Oi! Vim pelo catálogo e quero montar um pedido personalizado para '+o.n.toLowerCase()+'.')}">Conversar no WhatsApp</a>
  <p class="amostra">WhatsApp (11) 98456-1429</p>`;
  const l=TEMAS.filter(t=>t.o.includes(id));
- return `<div class="trilha"><button data-ir="inicio">Início</button>›<span>${esc(o.n)}</span></div>
+ return `<div class="trilha"><button data-ir="festa">Festa</button>›<span>${esc(o.n)}</span></div>
  <h2 class="sec-t">Temas para ${esc(o.n.toLowerCase())}</h2><p class="sec-s">${l.length} temas com arte pronta.</p>${gradeTemas(l)}
  <p class="sec-s" style="margin-top:20px">Não achou o seu tema? Fale com a gente no WhatsApp: temos outras artes.</p>`}
 
@@ -347,7 +351,7 @@ function cardProd(p){
 
 function telaTema(id){
  const t=temaDe(id);S.tema=id;const grupos=[...new Set(P.map(p=>p.g))];
- return `<div class="trilha"><button data-ir="inicio">Início</button>›${S.oc?`<button data-oc="${S.oc}">${esc(OCAS.find(o=>o.id===S.oc).n)}</button>›`:''}<span>${esc(t.n)}</span></div>
+ return `<div class="trilha"><button data-ir="festa">Festa</button>›${S.oc?`<button data-oc="${S.oc}">${esc(OCAS.find(o=>o.id===S.oc).n)}</button>›`:''}<span>${esc(t.n)}</span></div>
  <div class="cabtema${t.f?' foto':''}"><img src="${imgT(t)}" alt=""><div><h2 class="sec-t">Coleção ${esc(t.n)}</h2><p class="sec-s" style="margin:0">Escolha as peças e a quantidade. Quanto mais leva, menos paga por unidade.</p></div></div>
  ${grupos.map(g=>`<h3 class="grupo-t">${esc(g)}</h3><div class="lista">${P.filter(p=>p.g===g).map(cardProd).join('')}</div>`).join('')}
  <p class="amostra">As peças disponíveis podem variar de tema para tema; confirmamos tudo no WhatsApp antes do pagamento.</p>`}
@@ -359,14 +363,14 @@ const DEV=[{id:'curadas',n:'Devocional Curadas para Curar',t:'anotar',f:4,sobre:
  {id:'lacos-rosas',n:'Devocional Laços e Rosas',t:'anotar',f:5,d:'A5 com wire-o, capa em tons de rosa'},
  {id:'flores-cores',n:'Meus Dias com Deus · Flores e Cores',t:'anotar',f:5,sobre:'Para anotar enquanto lê a Bíblia: plano para ler a Bíblia inteira em 365 dias, com espaço para anotar o que aprendeu. Tem versão católica e evangélica.',d:'Leitura da Bíblia em 365 dias, capa personalizada com nome'}];
 function telaDevocional(){
- return `<div class="trilha"><button data-setor="festa">Início</button>›<span>Devocionais e agendas</span></div>
+ return `<div class="trilha"><button data-ir="inicio">Início</button>›<span>Devocionais e agendas</span></div>
  <h2 class="sec-t">Devocionais e agendas</h2><p class="sec-s">Encadernados aqui no ateliê: capa dura, wire-o e miolo em papel offset. Toque na foto para ver maior.</p>
  <div class="tipos">${Object.entries(TIPOS).filter(([k])=>DEV.some(d=>d.t===k)).map(([,v])=>v).map(([e,n,x])=>`<p><b>${e} ${n}</b> · ${x}</p>`).join('')}</div>
  <div class="devs">${DEV.map(d=>`<article class="prod"><div class="pfotos">${Array.from({length:d.f},(_,i)=>`<img src="img/d/${d.id}-${i+1}.jpg" alt="${esc(d.n)}" loading="lazy">`).join('')}</div><p class="fcont">📷 ${d.f} fotos · arraste para o lado e veja por dentro</p><div>${d.t?`<span class="ttag">${TIPOS[d.t][0]} ${TIPOS[d.t][1]}</span>`:''}<h3>${esc(d.n)}</h3>${d.sobre?`<p class="desc">${esc(d.sobre)}</p>`:''}<p class="desc">${esc(d.d)}</p></div>
  <div class="linha"><div class="preco"${d.v?'':' style="font-size:18px"'}>${d.v?R(d.v):'Preço no WhatsApp'}</div><a class="add" style="text-decoration:none" href="https://wa.me/${CFG.whats}?text=${encodeURIComponent('Oi! Vim pelo catálogo e quero o '+d.n+'.')}">Quero este</a></div></article>`).join('')}</div>
  <p class="sec-s" style="margin-top:16px">Quer com o seu nome na capa ou outro modelo? Chame a gente no WhatsApp.</p>`}
 function telaSetor(id){if(id==='devocional')return telaDevocional();const s=SETORES.find(x=>x.id===id);
- return `<div class="trilha"><button data-setor="festa">Início</button>›<span>${esc(s.n)}</span></div>
+ return `<div class="trilha"><button data-ir="inicio">Início</button>›<span>${esc(s.n)}</span></div>
  <div class="embreve" style="--c:${s.c}"><h2 class="sec-t">${esc(s.n)}</h2><p class="sec-s">${esc(s.d)}</p>
  ${s.sub?`<div class="subs">${s.sub.map(([e,n,x])=>`<a style="--c:${s.c}" href="https://wa.me/${CFG.whats}?text=${encodeURIComponent(n==='Comercial'?'Oi! Vim pelo catálogo e quero rótulos com o nome da minha loja.':'Oi! Vim pelo catálogo e quero adesivos de '+n.toLowerCase()+'.')}"><span class="e">${e}</span>${n}<small style="font-weight:500;font-size:11.5px;opacity:.92">${x}</small></a>`).join('')}</div>`:''}
  ${s.id==='adesivos'?`<h3 style="margin:18px 0 4px">🏷️ Rótulos comerciais · redondos ou quadrados</h3><p class="sec-s">Exemplos de marcas fictícias: fazemos com o nome, as cores e o logo da sua loja. Toque para ver maior.</p><div class="pfotos">${[1,2,3,4,5,6].map(i=>`<img src="img/ade/rotulo-${i}.jpg" alt="Exemplo de rótulo" loading="lazy">`).join('')}</div><p class="fcont">📷 6 exemplos · arraste para o lado</p><a class="add" style="display:block;text-align:center;text-decoration:none;margin-bottom:14px" href="https://wa.me/${CFG.whats}?text=${encodeURIComponent('Oi! Vim pelo catálogo e quero um rótulo assim com o nome da minha loja.')}">Quero um assim com a minha marca</a>`:''}
@@ -379,11 +383,15 @@ function rota(){
  else if(h.startsWith('tema-')&&temaDe(h.slice(5)))html=telaTema(h.slice(5));
  else if(h.startsWith('oc-')&&OCAS.find(o=>o.id===h.slice(3)))html=telaOcasiao(h.slice(3));
  else if(h==='videos')html=telaVideos();
+ else if(h==='festa')html=telaFesta();
  else if(h.startsWith('grupo-')&&GRUPOS.find(x=>x.id===h.slice(6)))html=telaGrupo(h.slice(6));
  else if(h.startsWith('peca-')&&prodDe(h.slice(5)))html=telaPeca(h.slice(5));
  else if(h.startsWith('setor-')&&SETORES.find(x=>x.id===h.slice(6)&&(!x.on||x.vit)))html=telaSetor(h.slice(6));
  else html=telaInicio();
- abas(h.startsWith('setor-')?h.slice(6):'festa');document.body.classList.toggle('nofesta',!!h&&h!=='inicio');
+ const emFesta=h==='festa'||/^(tema-|oc-|grupo-|peca-)/.test(h),home=!h||h==='inicio';
+ abas(h.startsWith('setor-')?h.slice(6):emFesta?'festa':null);document.body.classList.toggle('nofesta',!(home||h==='festa'));
+ $('#heroT').innerHTML=home?'Papelaria personalizada <span class="gold">feita com carinho</span>':'Qual é a sua <span class="gold">festa</span>?';
+ $('#heroP').textContent=home?'Festa, devocionais, escola e adesivos com o seu nome. Escolha abaixo o que você procura.':'Escolha a ocasião, o tema e as peças. A arte já está pronta: você só manda o nome e a idade, e a gente produz rapidinho.';
  $('#vista').innerHTML=html;
  if(S.foco){const c=S.foco;S.foco=null;setTimeout(()=>{const a=document.querySelector('.prod[data-c="'+c+'"]');if(a){a.scrollIntoView({block:'start'});window.scrollBy(0,-150);a.classList.add('foco')}},60)}atualizaQtd()}
 const ir=h=>{if(location.hash==='#'+h)rota();else location.hash=h;window.scrollTo({top:$('#vista').offsetTop-70,behavior:'smooth'})};
@@ -465,7 +473,7 @@ document.addEventListener('click',ev=>{
  if(el.dataset.grupo){ir('grupo-'+el.dataset.grupo);return}
  if(el.dataset.peca){ir('peca-'+el.dataset.peca);return}
  if(el.dataset.ir){ir(el.dataset.ir);return}
- if(el.dataset.setor){ir(el.dataset.setor==='festa'?'inicio':'setor-'+el.dataset.setor);return}
+ if(el.dataset.setor){ir(el.dataset.setor==='festa'?'festa':'setor-'+el.dataset.setor);return}
  const card=el.closest('.prod');
  if(card&&el.dataset.q!==undefined){S.sel[card.dataset.c]=+el.dataset.q;card.outerHTML=cardProd(prodDe(card.dataset.c));return}
  if(card&&el.hasAttribute('data-add')){const p=prodDe(card.dataset.c),[q,v]=p.e[S.sel[p.c]??0],exc=!!S.exc[p.c];
