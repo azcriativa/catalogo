@@ -305,12 +305,15 @@ function blocoFaq(){return `<h2 class="sec-t" style="margin-top:32px">Dúvidas f
 const VIDS={milk:'Caixa Milk',bala:'Caixa Bala',piramide:'Caixa Pirâmide',canudo:'Caixa Canudo',love:'Caixa Love',maletinha:'Maletinha Redonda',surpresa:'Caixa Surpresinha',sushi:'Caixa Sushi',cubo:'Caixa Cubo',cenario:'Caixa Cubo Cenário',sextavada:'Caixa Sextavada',kitsurpresa:'Kit Surpresinha + Boca de Palhaço',nuvem:'Sacola Nuvem',vertical:'Sacolinha Vertical P',bocap:'Sacola Boca de Palhaço P',a3:'Sacola A3'};
 const VIDP={P0010:['love'],P0004:['surpresa'],P0025:['bis'],P0056:['aplique'],P0055:['cachepo'],P0061:['love','surpresa'],P0051:['love'],P0053:['surpresa'],P0050:['surpresa']};
 const botoesVid=c=>'';const _bv=c=>(VIDP[c]||[]).map(v=>`<button class="vid-b" data-vid="${v}">▶ Ver ${esc(VIDS[v])} em vídeo</button>`).join('');
+const MATS=[['🧴','Cola','cola branca ou cola bastão para fechar as abas'],['🩹','Fita dupla face','para colar sem sujar e sem esperar secar'],['✂️','Tesoura','para algum ajuste de acabamento']];
+function abreYT(id,n){const z=document.createElement('div');z.className='zoom';z.innerHTML=`<div class="zfotos" style="align-items:center;justify-content:center"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen style="width:min(94vw,520px);aspect-ratio:9/16;max-height:80vh;border:0;border-radius:16px;background:#000"></iframe></div><button>Fechar ✕</button><p>${esc(n)} · <a style="color:#fff" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${id}">abrir no YouTube</a></p>`;document.body.appendChild(z);z.addEventListener('click',e=>{if(e.target.tagName!=='IFRAME'&&e.target.tagName!=='A')z.remove()})}
 const MONT=[['WKV57iczPZY','Caixa Milk','3:55'],['gtAL3lU6mdE','Caixa Pirâmide','2:18'],['CxvYCD2Xr48','Caixa Canudo','2:45'],['gw9Z8lnNSJk','Caixa Surpresinha','2:08'],['amKjVbXlnI0','Caixa Love','2:07'],['Q6xOnK5wXws','Sacolinha Vertical P','2:56'],['R9NZ3ludE8E','Sacola Boca de Palhaço com trava','2:36'],['gmxaeY86lDg','Centro de mesa Cachepô G','5:54']];
 function telaMontar(){return `<div class="trilha"><button data-ir="inicio">Início</button>›<span>Como montar</span></div>
  <h2 class="sec-t">Como montar a sua lembrancinha</h2><p class="sec-s">As peças chegam planas, prontinhas para montar. Toque na sua peça e assista ao passo a passo. É rapidinho!</p>
- <div class="pecas">${MONT.map(([id,n,d])=>`<a class="peca vidcard" style="text-decoration:none" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${id}"><span class="play"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><i>▶</i></span><b>${esc(n)}</b><small>${d} min</small></a>`).join('')}</div>
- <p class="sec-s" style="margin-top:18px">Não achou a sua peça? Os outros vídeos estão chegando. Veja o canal completo ou chame a gente no WhatsApp que a gente te ajuda.</p>
- <a class="final" style="display:block;text-align:center;text-decoration:none;margin-bottom:10px" target="_blank" rel="noopener" href="https://www.youtube.com/@zumzumpaper">Ver todos os vídeos no YouTube</a>
+ <div class="pecas">${MONT.map(([id,n,d])=>`<button class="peca vidcard" data-yt="${id}" data-ytn="${esc(n)}"><span class="play"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><i>▶</i></span><b>${esc(n)}</b><small>${d} min · assista aqui</small></button>`).join('')}</div>
+ <h2 class="sec-t" style="margin-top:26px">✂️ Separe antes de começar</h2><p class="sec-s">Materiais que ajudam na montagem:</p>
+ <div class="tipos">${MATS.map(([e,n,x])=>`<p><b>${e} ${n}</b> · ${x}</p>`).join('')}</div>
+ <p class="sec-s" style="margin-top:18px">Não achou a sua peça? Os outros vídeos estão chegando. Chame a gente no WhatsApp que a gente te ajuda.</p>
  <a class="add" style="display:block;text-align:center;text-decoration:none" href="https://wa.me/${CFG.whats}?text=${encodeURIComponent('Oi! Recebi meu pedido e preciso de ajuda para montar.')}">Pedir ajuda no WhatsApp</a>
  <button class="vidhome" data-setor="festa" style="margin-top:22px"><span class="ico">🎉</span><span><b>Gostou? Faça a sua próxima festa com a gente</b><small>Veja os temas e kits</small></span></button>`}
 function telaVideos(){return `<div class="trilha"><button data-ir="inicio">Início</button>›<span>O que cabe</span></div>
@@ -480,6 +483,7 @@ document.addEventListener('click',ev=>{
  if(el.dataset.tema){S.foco=el.dataset.foco||null;ir('tema-'+el.dataset.tema);return}
  if(el.hasAttribute('data-vermais')){const ms=[...document.querySelectorAll('.temas .tema.mais')];ms.slice(0,24).forEach(b=>b.classList.remove('mais'));const r=ms.length-24;if(r>0)el.textContent=`Ver mais temas (${r})`;else el.remove();return}
  if(el.dataset.vid){abreVideo(el.dataset.vid);return}
+ if(el.dataset.yt){abreYT(el.dataset.yt,el.dataset.ytn);return}
  if(el.dataset.grupo){ir('grupo-'+el.dataset.grupo);return}
  if(el.dataset.peca){ir('peca-'+el.dataset.peca);return}
  if(el.dataset.ir){ir(el.dataset.ir);return}
