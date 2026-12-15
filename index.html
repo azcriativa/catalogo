@@ -429,6 +429,7 @@ function desenhaCarrinho(){
  if(!C.length){try{localStorage.removeItem('az-cat-cod')}catch(e){}b.innerHTML='<p class="vazio">Seu carrinho está vazio. Escolha um tema e adicione as peças.</p><button class="sec2" data-fechar>Ver temas</button>';return}
  const {sub,pix}=totais(),falta=CFG.parcelaMin-sub,prazo=temExc()?CFG.prazoExc:CFG.prazoCat,data=diasUteis(prazo);
  const total=sub;
+ const sig=JSON.stringify([C,F.pag,F.entrega]);if(S.pixSig!==sig){S.pixOn=false;S.pixSig=sig}
  b.innerHTML=`${C.map((i,k)=>`<div class="item"><div><b>${esc(i.n)}</b><br><small>${esc(temaDe(i.t)?.n||'')} · ${esc((p=>p?qtdTxt(p,i.q):i.q+' '+i.u)(prodDe(i.c)))}${i.exc?' · arte exclusiva':''}</small></div><div style="text-align:right">${R(i.v)}<br><button data-del="${k}">Remover</button></div></div>`).join('')}
  ${falta>0?`<div class="aviso" style="margin-top:12px">Faltam <b>${R(falta)}</b> para parcelar em 2x sem juros no cartão.</div>`:`<div class="aviso" style="margin-top:12px">Seu pedido pode ser parcelado em <b>2x de ${R(sub/2)}</b> sem juros.</div>`}
  <div class="bloco"><h3>Personalização</h3>
@@ -445,9 +446,9 @@ function desenhaCarrinho(){
  <label><input type="radio" name="pag" value="cartao" ${F.pag==='cartao'?'checked':''}><span><b>Cartão${sub>=CFG.parcelaMin?' em até 2x sem juros':''}</b><small>${R(sub)} · enviamos o link seguro do Mercado Pago</small></span></label></div></div>
  <label class="campo" style="margin-top:14px">Observação (opcional)<textarea id="fObs" rows="2">${esc(F.obs)}</textarea></label>
  <div class="bloco"><div class="tot"><div><span>Produtos</span><span>${R(sub)}</span></div><div><span>Frete</span><span>${F.entrega==='envio'?'a cotar':'grátis'}</span></div><div class="g"><span>Total</span><span>${R(total)}</span></div>${F.pag==='pix'?`<div class="pix"><span>Pagando no Pix (${CFG.pixPct}% off)</span><span>${R(pix)}</span></div>`:''}</div>
- ${F.pag==='pix'?(F.entrega==='envio'?`<div class="aviso">Pix: assim que mandarmos o valor do frete no WhatsApp, você paga o total com ${CFG.pixPct}% de desconto nos produtos.</div>`:(()=>{const cod=codigo(),pl=pixPayload(+pix.toFixed(2),cod);return `<div class="pagpix"><h3>Pague agora no Pix</h3><p>Valor com ${CFG.pixPct}% de desconto: <b>${R(pix)}</b></p><div class="qr">${qrSvg(pl)}</div><p class="mini">Abra o app do seu banco, escolha Pix copia e cola (ou leia o QR Code) e confira o valor.</p><button class="final" id="copiarPix" data-pix="${esc(pl)}">Copiar código Pix</button><p class="mini">Pedido <b>${cod}</b> · depois de pagar, toque em <b>Finalizar pelo WhatsApp</b> e mande o comprovante.</p></div>`})()):''}
+ ${F.pag==='pix'?(F.entrega==='envio'?`<div class="aviso">Pix: assim que mandarmos o valor do frete no WhatsApp, você paga o total com ${CFG.pixPct}% de desconto nos produtos.</div>`:(!S.pixOn?'':(()=>{const cod=codigo(),pl=pixPayload(+pix.toFixed(2),cod);return `<div class="pagpix" id="blocoPix"><h3>Pague agora no Pix</h3><p>Valor com ${CFG.pixPct}% de desconto: <b>${R(pix)}</b></p><div class="qr">${qrSvg(pl)}</div><p class="mini">Abra o app do seu banco, escolha Pix copia e cola (ou leia o QR Code) e confira o valor.</p><button class="final" id="copiarPix" data-pix="${esc(pl)}">Copiar código Pix</button><p class="mini">Pedido <b>${cod}</b> · depois de pagar, toque em <b>Já paguei: enviar comprovante</b>.</p></div>`})())):''}
  <div class="aviso">Pronto para ${F.entrega==='envio'?'postar':'retirar'} até <b>${dataBR(data)}</b> (${prazo} dias úteis depois do pagamento${temExc()?', com arte exclusiva':''}).</div>
- <button class="final" id="finalizar">Finalizar pelo WhatsApp</button>
+ ${F.pag==='pix'&&F.entrega!=='envio'?(S.pixOn?`<button class="final" id="finalizar">Já paguei: enviar comprovante no WhatsApp</button>`:`<button class="final" id="gerarPix">Fechar pedido e gerar o Pix</button><p class="mini" style="text-align:center;color:var(--soft);font-size:13px;margin-top:6px">Confira tudo acima. O QR Code aparece depois que você fechar o pedido.</p>`):`<button class="final" id="finalizar">Finalizar pelo WhatsApp</button>`}
  <button class="sec2" id="copiarLink">Copiar link deste pedido</button></div>`;
 }
 
@@ -497,6 +498,7 @@ document.addEventListener('click',ev=>{
    toast('Já está no carrinho: troque a quantidade lá');return}
   C.push({c:p.c,n:p.n,t:S.tema,q,u:p.u,v,exc});salva();atualizaQtd();toast(p.n+' adicionado');return}
  if(el.dataset.del!==undefined){C.splice(+el.dataset.del,1);salva();atualizaQtd();desenhaCarrinho();return}
+ if(el.id==='gerarPix'){if(!F.nome&&!confirmaSemNome())return;S.pixOn=true;S.pixSig=JSON.stringify([C,F.pag,F.entrega]);desenhaCarrinho();setTimeout(()=>$('#blocoPix')?.scrollIntoView({behavior:'smooth',block:'center'}),50);return}
  if(el.id==='finalizar'){if(!F.nome&&!confirmaSemNome())return;location.href='https://wa.me/'+CFG.whats+'?text='+encodeURIComponent(mensagem());return}
  if(el.id==='copiarPix'){navigator.clipboard?.writeText(el.dataset.pix).then(()=>toast('Código Pix copiado'),()=>toast('Não consegui copiar'));return}
  if(el.id==='copiarLink'){navigator.clipboard?.writeText(linkPedido()).then(()=>toast('Link copiado'),()=>toast('Não consegui copiar'));return}
