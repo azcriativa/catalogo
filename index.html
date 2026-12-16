@@ -269,6 +269,11 @@ h1,h2,h3,.sec-t,.top b{font-family:"Source Serif 4",Georgia,serif;font-weight:60
 .tema img{object-fit:contain;background:#FFFDFB;border-radius:10px;border:0}
 .cabtema img,.cabtema.foto img{border:0;box-shadow:none;border-radius:10px;object-fit:contain;background:#FFFDFB}
 .prod .pfotos img{object-fit:contain;background:#FFFDFB}
+.tq{display:block;overflow:hidden;border-radius:10px;aspect-ratio:1/1;background:#FFFDFB}
+.tq img{width:100%;height:100%;display:block;object-fit:contain;border-radius:0!important}
+.tq img.arq{object-fit:cover;transform:scale(1.42)}
+.cabtema .tq.ct{width:84px;height:84px;flex:0 0 84px}
+.pfotos .tq.pq{flex:0 0 100%;border-radius:16px}
 </style>
 <div class="gaveta" id="gaveta"><div class="fundo" data-fechar></div><div class="painel" role="dialog" aria-label="Carrinho">
 <button class="fechar" data-fechar aria-label="Fechar">×</button>
@@ -344,6 +349,7 @@ const GAL={"t00188": ["https://down-br.img.susercontent.com/file/sg-11134201-825
 const GER={"P0048":["img/p/fc310d79.jpg","img/p/1adaff73.jpg","img/p/766fab40.jpg"],"P0049":["img/p/843887fb.jpg","img/p/4d0ee52f.jpg","img/p/6488e2d4.jpg"],"P0052":["img/p/f66ddcce.jpg","img/p/b3c0f33e.jpg","img/p/32e2bd25.jpg"],"P0061":["img/p/9a3c6fcc.jpg","img/p/cc014f14.jpg","img/p/2368b8af.jpg"],"P0015":["img/p/460c618a.jpg","img/p/3834ec8b.jpg","img/p/49e3446d.jpg"],"P0014":["img/p/26f15b6d.jpg","img/p/059fddf9.jpg","img/p/5c9329e7.jpg"],"P0051":["img/p/26f15b6d.jpg","img/p/6dcf51ab.jpg"],"P0001":["img/p/71265bae.jpg","img/p/418625b5.jpg"],"P0004":["img/p/d8930b17.jpg","img/p/8f0b2c46.jpg","img/p/84091e7c.jpg"],"P0010":["img/p/6dcf51ab.jpg","img/p/58a66a41.jpg","img/p/2b1bdc6d.jpg"],"P0002":["img/p/8fdeb202.jpg"],"P0003":["img/p/2a7ccfd5.jpg"],"P0005":["img/p/9812ccde.jpg"],"P0055":["img/p/da54f81c.jpg","img/p/d472877f.jpg","img/p/c3b9aa0f.jpg"],"P0027":["img/p/9eab413a.jpg","img/p/7ee6e603.jpg","img/p/724a74d4.jpg"],"P0025":["img/p/6b0319c8.jpg","img/p/daa1cd5a.jpg","img/p/7c03b1db.jpg"],"P0056":["img/p/07969607.jpg","img/p/6166dedc.jpg","img/p/e3e62e66.jpg"],"P0053":["img/p/26f15b6d.jpg","img/p/d8930b17.jpg"],"P0050":["img/p/d8930b17.jpg"]};
 const imgT=t=>t.img||('img/'+t.id+'.jpg');
 const capaT=t=>(GAL[t.id]||[])[0]||imgT(t);
+const ehArq=u=>!/^https?:/.test(u);
 const temaDe=id=>TEMAS.find(t=>t.id===id);
 const prodDe=c=>P.find(p=>p.c===c);
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)};
@@ -429,7 +435,7 @@ function telaFesta(){
  <input id="busca" class="busca" type="search" placeholder="Ex.: safari, unicórnio, circo…" autocomplete="off">
  ${gradeTemas(TEMAS)}<p id="nada" class="sec-s" hidden>Não achamos esse tema. Fale com a gente no WhatsApp: fazemos a arte.</p>`}
 
-const gradeTemas=l=>`<div class="temas">${l.map((t,k)=>`<button class="tema${t.f?' foto':''}${k>=12?' mais':''}" data-tema="${t.id}" data-n="${esc(t.n.toLowerCase())}"><img src="${capaT(t)}" alt="" loading="lazy"><b>${esc(t.n)}</b><small>${t.o.map(o=>OCAS.find(x=>x.id===o).n).slice(0,2).join(' · ')}</small></button>`).join('')}</div>${l.length>12?`<button class="vermais" data-vermais>Ver mais temas (${l.length-12})</button>`:''}`;
+const gradeTemas=l=>`<div class="temas">${l.map((t,k)=>`<button class="tema${t.f?' foto':''}${k>=12?' mais':''}" data-tema="${t.id}" data-n="${esc(t.n.toLowerCase())}"><span class="tq"><img src="${capaT(t)}" alt="" loading="lazy"${ehArq(capaT(t))?' class="arq"':''}></span><b>${esc(t.n)}</b><small>${t.o.map(o=>OCAS.find(x=>x.id===o).n).slice(0,2).join(' · ')}</small></button>`).join('')}</div>${l.length>12?`<button class="vermais" data-vermais>Ver mais temas (${l.length-12})</button>`:''}`;
 
 function telaOcasiao(id){
  const o=OCAS.find(x=>x.id===id);S.oc=id;
@@ -447,7 +453,7 @@ function cardProd(p){
  <div class="linha"><div class="preco" style="font-size:18px">Preço sob consulta</div><a class="add" style="text-decoration:none" href="https://wa.me/${CFG.whats}?text=${encodeURIComponent('Oi! Quero saber do '+p.n+(S.tema?' no tema '+temaDe(S.tema).n:'')+'.')}">Pedir no WhatsApp</a></div></article>`}
  const i=S.sel[p.c]??0,[q,v]=p.e[i],base=p.e[0][1]/p.e[0][0];
  const proprio=(FT[S.tema]||{})[p.c],arqT=S.tema&&temaDe(S.tema)?[capaT(temaDe(S.tema))]:null,fs=proprio||arqT||GER[p.c]||[],ex=!proprio&&!arqT&&fs.length,arq=!proprio&&!!arqT;
- return `<article class="prod" data-c="${p.c}">${fs.length?`<div class="pfotos">${fs.map(u=>`<img src="${u}" alt="${esc(p.n)}" loading="lazy">`).join('')}${ex?'<span class="pex">foto de exemplo · a arte vem no seu tema</span>':arq?'<span class="pex">foto do tema · a peça vem com esta arte</span>':''}</div>`:''}${botoesVid(p.c)}<div><h3>${esc(p.n)}</h3>${p.d?`<p class="desc">${esc(p.d)}</p>`:''}</div>
+ return `<article class="prod" data-c="${p.c}">${fs.length?`<div class="pfotos">${fs.map(u=>arq?`<span class="tq pq"><img src="${u}" alt="${esc(p.n)}" loading="lazy"${ehArq(u)?' class="arq"':''}></span>`:`<img src="${u}" alt="${esc(p.n)}" loading="lazy">`).join('')}${ex?'<span class="pex">foto de exemplo · a arte vem no seu tema</span>':arq?'<span class="pex">arte do tema · a peça vem com ela</span>':''}</div>`:''}${botoesVid(p.c)}<div><h3>${esc(p.n)}</h3>${p.d?`<p class="desc">${esc(p.d)}</p>`:''}</div>
  <div class="escada" role="group" aria-label="Quantidade">${p.e.map(([qq,vv],k)=>{const off=Math.round((1-(vv/qq)/base)*100);return `<button aria-pressed="${k===i}" data-q="${k}"><b>${qtdG(p,qq)}</b>${qtdS(p,qq)?`<small class="cada">${qtdS(p,qq)}</small>`:''}${R(vv)}${off>0?`<br><i>economia de ${off}%</i>`:''}</button>`}).join('')}</div>
  <label class="chk"><input type="checkbox" data-exc ${S.exc[p.c]?'checked':''}><span>Quero arte exclusiva (criamos com você pelo WhatsApp; prazo de ${CFG.prazoExc} dias úteis)</span></label>
  <div class="linha"><div class="preco">${R(v)}<small>${qtdTxt(p,q)} · ${R(v/(p.pk?q*p.pk:q))} por peça</small></div><button class="add" data-add>Adicionar</button></div></article>`}
@@ -455,7 +461,7 @@ function cardProd(p){
 function telaTema(id){
  const t=temaDe(id);S.tema=id;const grupos=[...new Set(P.map(p=>p.g))];
  return `<div class="trilha"><button data-ir="festa">Festa</button>›${S.oc?`<button data-oc="${S.oc}">${esc(OCAS.find(o=>o.id===S.oc).n)}</button>›`:''}<span>${esc(t.n)}</span></div>
- <div class="cabtema${t.f?' foto':''}"><img src="${capaT(t)}" alt=""><div><h2 class="sec-t">Coleção ${esc(t.n)}</h2><p class="sec-s" style="margin:0">Escolha as peças e a quantidade. Quanto mais leva, menos paga por unidade.</p></div></div>
+ <div class="cabtema${t.f?' foto':''}"><span class="tq ct"><img src="${capaT(t)}" alt=""${ehArq(capaT(t))?' class="arq"':''}></span><div><h2 class="sec-t">Coleção ${esc(t.n)}</h2><p class="sec-s" style="margin:0">Escolha as peças e a quantidade. Quanto mais leva, menos paga por unidade.</p></div></div>
  ${(GAL[id]||[]).length?`<h3 class="grupo-t">Fotos desta coleção</h3><div class="pfotos galt">${GAL[id].map(u=>`<img src="${u}" alt="" loading="lazy">`).join('')}</div><p class="amostra" style="margin-top:-4px">Arraste para o lado · toque na foto para ampliar</p>`:''}
  ${grupos.map(g=>`<h3 class="grupo-t">${esc(g)}</h3><div class="lista">${P.filter(p=>p.g===g).map(cardProd).join('')}</div>`).join('')}
  <p class="amostra">As peças disponíveis podem variar de tema para tema; confirmamos tudo no WhatsApp antes do pagamento.</p>`}
