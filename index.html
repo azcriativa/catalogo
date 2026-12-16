@@ -443,7 +443,8 @@ function telaFesta(){
  <input id="busca" class="busca" type="search" placeholder="Ex.: safari, unicórnio, circo…" autocomplete="off">
  ${gradeTemas(TEMAS)}<p id="nada" class="sec-s" hidden>Não achamos esse tema. Fale com a gente no WhatsApp: fazemos a arte.</p>`}
 
-const gradeTemas=l=>`<div class="temas">${l.map((t,k)=>`<button class="tema${t.f?' foto':''}${k>=12?' mais':''}" data-tema="${t.id}" data-n="${esc(t.n.toLowerCase())}"><span class="tq"><img src="${capaT(t)}" alt="" loading="lazy"${ehArq(capaT(t))?' class="arq"':''}></span><b>${esc(t.n)}</b><small>${t.o.map(o=>OCAS.find(x=>x.id===o).n).slice(0,2).join(' · ')}</small></button>`).join('')}</div>${l.length>12?`<button class="vermais" data-vermais>Ver mais temas (${l.length-12})</button>`:''}`;
+const temFoto=t=>!!((GAL[t.id]||[]).length||(t.img&&!t.img.startsWith('img/t/')));
+const gradeTemas=l0=>{const l=[...l0.filter(temFoto),...l0.filter(t=>!temFoto(t))];return `<div class="temas">${l.map((t,k)=>`<button class="tema${t.f?' foto':''}${k>=12?' mais':''}" data-tema="${t.id}" data-n="${esc(t.n.toLowerCase())}"><span class="tq"><img src="${capaT(t)}" alt="" loading="lazy"${ehArq(capaT(t))?' class="arq"':''}></span><b>${esc(t.n)}</b><small>${t.o.map(o=>OCAS.find(x=>x.id===o).n).slice(0,2).join(' · ')}</small></button>`).join('')}</div>${l.length>12?`<button class="vermais" data-vermais>Ver mais temas (${l.length-12})</button>`:''}`};
 
 function telaOcasiao(id){
  const o=OCAS.find(x=>x.id===id);S.oc=id;
