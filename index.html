@@ -96,7 +96,13 @@ button{cursor:pointer}
 .opc .ic.ic-oc{width:56px;height:56px;flex:0 0 auto;border-radius:16px;background:color-mix(in srgb,var(--c) 14%,#fff);display:grid;place-items:center}
 .opc .ic.ic-oc svg{width:42px;height:42px;fill:none;stroke:var(--c);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .subs a .e svg{width:36px;height:36px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
+
+/* logo oficial AZ Criativa (pasta da Ponte, 16/12) */
+.marca img.logo-h{height:46px!important;width:auto!important;max-width:100%;border-radius:0!important;object-fit:contain;box-shadow:none!important;background:none!important}
+@media (min-width:700px){.marca img.logo-h{height:56px!important}}
 </style>
+<link rel="icon" type="image/png" href="img/icone-azc.png">
+<link rel="apple-touch-icon" href="img/icone-azc.png">
 </head>
 <body>
 
@@ -111,7 +117,7 @@ button{cursor:pointer}
 .voltar{border:0;background:none;color:var(--mag);font-weight:700;padding:10px 0;min-height:44px}
 </style>
 <header class="top"><div class="wrap">
-<button class="marca" data-ir="inicio" aria-label="Voltar ao início"><img src="img/logo.png" alt="AZ Criativa Papel e Festa"><span><b>AZ Criativa</b><small>Papel &amp; Festa · catálogo</small></span></button>
+<button class="marca" data-ir="inicio" aria-label="Voltar ao início"><img class="logo-h" src="img/logo-azc.png" alt="AZ Criativa · Papel &amp; Festa"></button>
 <button class="cartbtn" id="abrirCarrinho" aria-label="Ver sacola"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg><span id="qtdCarrinho">0</span></button>
 </div><nav class="abas" id="abas" aria-label="Linhas de produto"></nav></header>
 <nav class="rodape" id="rodape" aria-label="Menu"><button data-ir="inicio" data-nav="inicio"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Início</button><button data-ir="festa" data-nav="cat"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>Categorias</button><button data-sacola data-nav="sacola"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>Sacola</button><a href="https://wa.me/5511984561429?text=Oi!%20Vim%20pelo%20cat%C3%A1logo." data-nav="at"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3.3 6.5L4 20l1.3-3.6A8 8 0 0 1 4 12z"/><circle cx="8.5" cy="12" r=".6"/><circle cx="12" cy="12" r=".6"/><circle cx="15.5" cy="12" r=".6"/></svg>Atendimento</a></nav>
