@@ -307,6 +307,20 @@ h1,h2,h3,.sec-t,.top b{font-family:"Source Serif 4",Georgia,serif;font-weight:60
 .vidhome .ico{flex:0 0 48px;height:48px;background:var(--rosa);box-shadow:none;color:var(--plum)}
 .vidhome b{font:500 18px/1.15 "Source Serif 4",serif;color:var(--plum)}
 .vidhome small{color:var(--mag);opacity:1}
+
+.camp{margin:4px 0 22px}
+.carr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:18px;scrollbar-width:none;box-shadow:0 2px 12px rgba(110,30,70,.12);background:#FCEFE8}
+.carr::-webkit-scrollbar{display:none}
+.carr .sl{flex:0 0 100%;scroll-snap-align:center;position:relative;aspect-ratio:16/9}
+.carr .sl img{width:100%;height:100%;object-fit:contain;display:block}
+.carr .hot{position:absolute;left:5.1%;top:80.6%;width:32.8%;height:10.4%;border:0;border-radius:999px;background:transparent;cursor:pointer;padding:0}
+.cdots{display:flex;justify-content:center;gap:7px;margin:10px 0 6px}
+.cdots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:#E7C3D6}
+.cdots button[aria-current=true]{background:#6D0E3E;width:22px;border-radius:6px}
+.camp .add{display:block;width:100%}
+.camp details{margin-top:8px;font-size:14px;color:#5a2a44}
+.camp summary{cursor:pointer;font-weight:700;color:#6D0E3E;padding:6px 0}
+.camp ul{margin:4px 0 0;padding-left:18px;line-height:1.5}
 </style>
 <div class="gaveta" id="gaveta"><div class="fundo" data-fechar></div><div class="painel" role="dialog" aria-label="Carrinho">
 <button class="fechar" data-fechar aria-label="Fechar">×</button>
@@ -344,6 +358,8 @@ const TEMAS=[
  {id:'futebol',n:'Futebol',o:['aniversario']}];
 /* preços = tabela VENDA DIRETA (17/12/2026): avulso = preço real Shopee −10% terminado em ,90; kits de caixinhas pelo total de caixas; demais kits = soma das peças */
 const P=[
+ {g:'Adicionais',c:'A0001',n:'Mascotinho Festa',ni:'ADICIONAL MASCOTINHO FESTA (estilo e roupa a combinar)',lbl:'1 criança · 1 estilo',u:'un',e:[[1,29.9]]},
+ {g:'Adicionais',c:'A0002',n:'Mascotinho Escolar',ni:'ADICIONAL MASCOTINHO ESCOLAR (estilo e roupa a combinar)',lbl:'1 criança · 1 estilo',u:'un',e:[[1,29.9]]},
  {g:'Kits de caixinhas',c:'P0049',n:'Kit Encanto',ni:'Kit Caixinhas 2',pk:5,cada:'caixinha',d:'Vem com 5 modelos de caixinha: Milk, Pirâmide, Canudo, Love e Maletinha',u:'kits',e:[[4,34.9],[6,48.9],[8,59.9]]},
  {g:'Kits de caixinhas',c:'P0048',n:'Kit Docinho',ni:'Kit Caixinhas 1',pk:5,cada:'caixinha',d:'Vem com 5 modelos de caixinha: Milk, Bala, Surpresa, Maletinha e Pirâmide',u:'kits',e:[[4,34.9],[6,48.9],[8,59.9]]},
  {g:'Kits de caixinhas',c:'P0052',n:'Kit Delícia',ni:'Kit Caixinhas 3',pk:5,cada:'caixinha',d:'Vem com 5 modelos de caixinha: Milk, Pirâmide, Canudo, Love e Sushi',u:'kits',e:[[4,34.9],[6,48.9],[8,59.9]]},
@@ -472,11 +488,25 @@ function telaInicio(){
  return `<label class="buscahome"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="buscaHome" type="search" placeholder="Buscar tema ou produto" autocomplete="off" enterkeyhint="search"></label>
  <div class="colhead"><h2>Coleções</h2><i></i><span class="bb">🦋</span></div>
  ${SETORES.map((st,k)=>{const temProd=(st.on||st.vit)&&(foto[st.id]||st.img);if(temProd){const img=foto[st.id]||st.img;const inv=k%2===1;return `<button class="banner${inv?' inv':''}" data-setor="${st.id}">${inv?`<img src="${img}" alt="" loading="eager">`:''}<span class="tx"><b>${esc(nomes[st.id]||st.n)}</b><span>${cta[st.id]||'Ver'} →</span></span>${inv?'':`<img src="${img}" alt="" loading="eager">`}</button>`}
+  if(st.id==='escola')return `<button class="linhazap" data-setor="escola" style="width:100%;font:inherit;text-align:left;cursor:pointer;background:none;border:0;border-bottom:1px solid #E7CDBE;border-radius:0"><span class="ic">${ICON[st.id]||''}</span><b>${esc(nomes[st.id]||st.n)}</b><span>Ver →</span></button>`;
   return `<a class="linhazap" href="https://wa.me/${CFG.whats}?text=${encodeURIComponent(ZAPLINHA[st.id]||('Oi! Vim pelo catálogo e quero saber de '+st.n.toLowerCase()+'.'))}"><span class="ic">${ICON[st.id]||''}</span><b>${esc(nomes[st.id]||st.n)}</b><span>WhatsApp ↗</span></a>`}).join('')}
  ${blocoFaq()}`}
+
+const CAMP={
+ festa:{n:'Mascotinho Festa',c:'A0001',alt:['O tema da festa sou eu! Você escolhe a roupa ou fantasia. Seu filho vira o personagem da festa.','Estilo 01 · 3D Cartoon Premium','Estilo 02 · Cartoon Cute 2D','Estilo 03 · Chibi Aquarela Kawaii','O que você recebe: mascotinho na papelaria contratada e um PNG para uso pessoal. Use em camisetas, canecas ou topos de bolo.','A festa tem a cara dele! Combinamos as cores e a arte da papelaria com o jeitinho do seu filho. + R$ 29,90'],
+  regras:['1 criança e 1 estilo por adicional.','Aplicamos nas peças do seu pedido que aceitam personalização.','Você recebe também 1 PNG transparente em alta resolução, para uso pessoal.','Camiseta, caneca e topo de bolo mostram usos do arquivo: não estão incluídos.','Não acompanha cartela de adesivos.','Você aprova a personagem antes de aplicarmos.','2 pequenas alterações incluídas; depois, R$ 3 por ajuste, sempre combinado antes.']},
+ escola:{n:'Mascotinho Escolar',c:'A0002',alt:['Personalize o material com a carinha do seu filho. Escolha o estilo e a roupa, até o uniforme da escola.','Estilo 01 · 3D Cartoon Premium','Estilo 02 · Cartoon Cute 2D','Estilo 03 · Chibi Aquarela Kawaii','Tudo combinando. Aplicamos a arte nos itens do pedido que aceitam personalização. A agenda ainda leva uma cartela A5 com 9 adesivos.','A carinha dele o ano inteiro. Criamos o desenho do seu filho e combinamos as cores do material. + R$ 29,90'],
+  regras:['1 criança e 1 estilo por adicional.','O adicional é a criação do desenho e a combinação das peças do pedido que aceitam personalização. Os produtos são comprados à parte.','Quem leva a agenda ganha de extra uma cartela A5 com 9 adesivos.','Você aprova o primeiro desenho antes de aplicarmos.','2 ajustes incluídos.','O prazo é confirmado no atendimento.']}};
+function blocoCamp(k){const c=CAMP[k],pre=k==='festa'?'festa':'escolar';
+ return `<section class="camp" data-camp="${k}"><div class="carr">${c.alt.map((a,i)=>`<div class="sl"><img src="img/camp/${pre}-0${i+1}.jpg" alt="${esc(a)}" loading="${i?'lazy':'eager'}">${i===5?`<button class="hot" data-masc="${k}" aria-label="Adicionar ${esc(c.n)} ao pedido"></button>`:''}</div>`).join('')}</div>
+ <div class="cdots">${c.alt.map((a,i)=>`<button data-cdot="${i}" aria-label="Tela ${i+1}" aria-current="${i===0}"></button>`).join('')}</div>
+ <button class="add" data-masc="${k}">Adicionar ${esc(c.n)} · + R$ 29,90</button>
+ <details><summary>Como funciona</summary><ul>${c.regras.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></details></section>`}
+document.addEventListener('scroll',e=>{const r=e.target;if(!r.classList||!r.classList.contains('carr'))return;const i=Math.round(r.scrollLeft/r.clientWidth);r.parentElement.querySelectorAll('.cdots button').forEach((b,k)=>b.setAttribute('aria-current',k===i))},true);
 function telaFesta(){
  S.oc=null;S.tema=null;
  return `<div class="trilha"><button data-ir="inicio">Início</button>›<span>Festa</span></div>
+ ${blocoCamp('festa')}
  <h2 class="sec-t">Qual é a ocasião?</h2><p class="sec-s">Toque no tipo de festa e veja os temas que combinam.</p>
  <div class="grade">${OCAS.map(o=>`<button class="opc${o.ideia?' ideia':''}" data-oc="${o.id}"><span class="ic ic-oc" style="--c:${o.c}">${ICON_OC[o.id]||esc(o.n[0])}</span><b>${esc(o.n)}</b><small>${esc(o.s)}</small></button>`).join('')}</div>
  <button class="vidhome" data-ir="videos"><span class="ico">▶</span><span><b>O que cabe na minha lembrancinha?</b><small>Clique aqui e assista aos vídeos</small></span></button>
@@ -489,7 +519,7 @@ function telaFesta(){
  ${gradeTemas(TEMAS)}<p id="nada" class="sec-s" hidden>Não achamos esse tema. Fale com a gente no WhatsApp: fazemos a arte.</p>`}
 
 const temFoto=t=>!!((GAL[t.id]||[]).length||(t.img&&!t.img.startsWith('img/t/')));
-const gradeTemas=l0=>{const l=[...l0.filter(temFoto),...l0.filter(t=>!temFoto(t))];return `<div class="temas">${l.map((t,k)=>`<button class="tema${t.f?' foto':''}${k>=12?' mais':''}" data-tema="${t.id}" data-n="${esc(t.n.toLowerCase())}"><span class="tq"><img src="${capaT(t)}" alt="" loading="lazy"${ehArq(capaT(t))?' class="arq"':''}></span><b>${esc(t.n)}</b><small>${t.o.map(o=>OCAS.find(x=>x.id===o).n).slice(0,2).join(' · ')}</small></button>`).join('')}</div>${l.length>12?`<button class="vermais" data-vermais>Ver mais temas (${l.length-12})</button>`:''}`};
+const gradeTemas=l0=>{const l=[...l0.filter(temFoto),...l0.filter(t=>!temFoto(t))];return `<div class="temas">${l.map((t,k)=>`<button class="tema${t.f?' foto':''}${k>=12?' mais':''}" data-tema="${t.id}" data-n="${esc(t.n.toLowerCase())}"><span class="tq"><img src="${capaT(t)}" alt="" loading="lazy"${ehArq(capaT(t))?' class="arq"':''}></span><b>${esc(t.n)}</b><small>${t.o.map(o=>(OCAS.find(x=>x.id===o)||{}).n).filter(Boolean).slice(0,2).join(' · ')}</small></button>`).join('')}</div>${l.length>12?`<button class="vermais" data-vermais>Ver mais temas (${l.length-12})</button>`:''}`};
 
 function telaOcasiao(id){
  const o=OCAS.find(x=>x.id===id);S.oc=id;
@@ -535,7 +565,7 @@ function telaDevocional(){
  <p class="sec-s" style="margin-top:16px">Quer com o seu nome na capa ou outro modelo? Chame a gente no WhatsApp.</p>`}
 function telaSetor(id){if(id==='devocional')return telaDevocional();const s=SETORES.find(x=>x.id===id);
  return `<div class="trilha"><button data-ir="inicio">Início</button>›<span>${esc(s.n)}</span></div>
- <div class="embreve" style="--c:${s.c}"><h2 class="sec-t">${esc(s.n)}</h2><p class="sec-s">${esc(s.d)}</p>
+ ${s.id==='escola'?blocoCamp('escola'):''}<div class="embreve" style="--c:${s.c}"><h2 class="sec-t">${esc(s.n)}</h2><p class="sec-s">${esc(s.d)}</p>
  ${s.sub?`<div class="subs">${s.sub.map(([e0,n,x])=>`<a style="--c:${s.c}" href="https://wa.me/${CFG.whats}?text=${encodeURIComponent(n==='Comercial'?'Oi! Vim pelo catálogo e quero rótulos com o nome da minha loja.':'Oi! Vim pelo catálogo e quero adesivos de '+n.toLowerCase()+'.')}"><span class="e">${({Escolar:ICON.escola,Festa:ICON_OC.festa,Comercial:ICON_OC.comercial})[n]||e0}</span>${n}<small style="font-weight:500;font-size:11.5px;opacity:.92">${x}</small></a>`).join('')}</div>`:''}
  ${s.id==='adesivos'?`<h3 style="margin:18px 0 4px">🏷️ Rótulos comerciais · redondos ou quadrados</h3><p class="sec-s">Exemplos de marcas fictícias: fazemos com o nome, as cores e o logo da sua loja. Toque para ver maior.</p><div class="pfotos">${[1,2,3,4,5,6].map(i=>`<img src="img/ade/rotulo-${i}.jpg" alt="Exemplo de rótulo" loading="lazy">`).join('')}</div><p class="fcont">📷 6 exemplos · arraste para o lado</p><a class="add" style="display:block;text-align:center;text-decoration:none;margin-bottom:14px" href="https://wa.me/${CFG.whats}?text=${encodeURIComponent('Oi! Vim pelo catálogo e quero um rótulo assim com o nome da minha loja.')}">Quero um assim com a minha marca</a>`:''}
  <p class="tag-breve">Esta vitrine está sendo montada</p><p class="sec-s">Já dá para encomendar: chame a gente no WhatsApp e montamos o seu pedido.</p>
@@ -581,7 +611,7 @@ function desenhaCarrinho(){
  const {sub,pix}=totais(),falta=CFG.parcelaMin-sub,prazo=temExc()?CFG.prazoExc:CFG.prazoCat,data=diasUteis(prazo);
  const total=sub;
  const sig=JSON.stringify([C,F.pag,F.entrega]);if(S.pixSig!==sig){S.pixOn=false;S.pixSig=sig}
- b.innerHTML=`${C.map((i,k)=>`<div class="item"><div><b>${esc(i.n)}</b><br><small>${esc(temaDe(i.t)?.n||'')} · ${esc((p=>p?qtdTxt(p,i.q):i.q+' '+i.u)(prodDe(i.c)))}${i.exc?' · arte exclusiva':''}</small></div><div style="text-align:right">${R(i.v)}<br><button data-del="${k}">Remover</button></div></div>`).join('')}
+ b.innerHTML=`${C.map((i,k)=>`<div class="item"><div><b>${esc(i.n)}</b><br><small>${temaDe(i.t)?esc(temaDe(i.t).n)+' · ':''}${esc((p=>p?qtdTxt(p,i.q):i.q+' '+i.u)(prodDe(i.c)))}${i.exc?' · arte exclusiva':''}</small></div><div style="text-align:right">${R(i.v)}<br><button data-del="${k}">Remover</button></div></div>`).join('')}
  ${falta>0?`<div class="aviso" style="margin-top:12px">Faltam <b>${R(falta)}</b> para parcelar em 2x sem juros no cartão.</div>`:`<div class="aviso" style="margin-top:12px">Seu pedido pode ser parcelado em <b>2x de ${R(sub/2)}</b> sem juros.</div>`}
  <div class="bloco"><h3>Personalização</h3>
  <label class="campo">Nome da criança (como vai na arte)<input id="fNome" value="${esc(F.nome)}" autocomplete="off" placeholder="Ex.: Maria Eduarda"></label>
@@ -637,6 +667,8 @@ document.addEventListener('click',ev=>{
  if(el.dataset.oc){ir('oc-'+el.dataset.oc);return}
  if(el.dataset.tema){S.foco=el.dataset.foco||null;ir('tema-'+el.dataset.tema);return}
  if(el.hasAttribute('data-vermais')){const ms=[...document.querySelectorAll('.temas .tema.mais')];ms.slice(0,24).forEach(b=>b.classList.remove('mais'));const r=ms.length-24;if(r>0)el.textContent=`Ver mais temas (${r})`;else el.remove();return}
+ if(el.dataset.cdot!==undefined){const r=el.closest('.camp').querySelector('.carr');r.scrollTo({left:+el.dataset.cdot*r.clientWidth,behavior:'smooth'});return}
+ if(el.dataset.masc){const c=CAMP[el.dataset.masc],p=prodDe(c.c);C.push({c:p.c,n:p.n,t:'',q:1,u:p.u,v:29.9,exc:true});salva();atualizaQtd();toast(c.n+' adicionado · 1 criança');return}
  if(el.dataset.vid){abreVideo(el.dataset.vid);return}
  if(el.dataset.yt){abreYT(el.dataset.yt,el.dataset.ytn);return}
  if(el.dataset.grupo){ir('grupo-'+el.dataset.grupo);return}
