@@ -321,6 +321,9 @@ h1,h2,h3,.sec-t,.top b{font-family:"Source Serif 4",Georgia,serif;font-weight:60
 .camp details{margin-top:8px;font-size:14px;color:#5a2a44}
 .camp summary{cursor:pointer;font-weight:700;color:#6D0E3E;padding:6px 0}
 .camp ul{margin:4px 0 0;padding-left:18px;line-height:1.5}
+.banner .novo{align-self:flex-start;font-style:normal;font:800 13px/1 Nunito,"Source Sans 3",sans-serif;letter-spacing:.5px;color:#fff;background:#E6007E;padding:7px 12px;border-radius:999px;box-shadow:0 3px 10px rgba(230,0,126,.4);animation:pulsa 1.6s ease-in-out infinite}
+@keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.banner .novo{animation:none}}
 </style>
 <div class="gaveta" id="gaveta"><div class="fundo" data-fechar></div><div class="painel" role="dialog" aria-label="Carrinho">
 <button class="fechar" data-fechar aria-label="Fechar">×</button>
@@ -343,8 +346,8 @@ const OCAS=[
  {id:'ideia',n:'Casamento e empresas',s:'Traga a sua ideia, montamos com você',c:'#5B1B4A',ideia:1}];
 const SETORES=[{id:'festa',n:'Kits de festa',a:'Festa',e:'🎉',img:'img/safari-rosa-capa.jpg',c:'#6B2D8F',s:'Caixinhas, sacolas e centro de mesa',on:1},
  {id:'devocional',n:'Devocionais e agendas',a:'Devocional',e:'📖',c:'#8A4FB0',s:'Aberto agora',vit:1,img:'img/d/curadas.jpg',d:'Devocionais, agendas e planners com capa personalizada, encadernados aqui no ateliê.'},
- {id:'escola',n:'Escolar',a:'Escolar',e:'🎒',c:'#A774C9',s:'Em breve no catálogo',d:'Etiquetas escolares, transfer para roupa e agendas com o nome da criança.'},
- {id:'adesivos',n:'Adesivos',a:'Adesivos',e:'✨',c:'#D0679C',s:'Em breve no catálogo',d:'Adesivos personalizados. Faz bolo de pote, doces ou artesanato? Temos rótulos com o nome da sua loja. Escolha o tipo:',sub:[['🎒','Escolar','etiquetas com o nome da criança'],['🎉','Festa','para lembrancinhas do seu tema'],['🏷️','Comercial','rótulos com o nome da sua loja']]}];
+ {id:'escola',ban:1,novo:1,img:'img/escolar-capa.jpg',n:'Escolar',a:'Escolar',e:'🎒',c:'#A774C9',s:'Em breve no catálogo',d:'Etiquetas escolares, transfer para roupa e agendas com o nome da criança.'},
+ {id:'adesivos',ban:1,novo:1,img:'img/adesivos-capa.jpg',n:'Adesivos',a:'Adesivos',e:'✨',c:'#D0679C',s:'Em breve no catálogo',d:'Adesivos personalizados. Faz bolo de pote, doces ou artesanato? Temos rótulos com o nome da sua loja. Escolha o tipo:',sub:[['🎒','Escolar','etiquetas com o nome da criança'],['🎉','Festa','para lembrancinhas do seu tema'],['🏷️','Comercial','rótulos com o nome da sua loja']]}];
 const TEMAS=[
  {id:'safari-rosa',n:'Safari Baby Rosa',o:['cha','mesversario','aniversario'],img:'img/safari-rosa.jpg',f:1},
  {id:'cordeirinho-menina',n:'Cordeirinho Menina',o:['batizado','cha','mesversario','aniversario']},
@@ -487,7 +490,7 @@ function telaInicio(){
  const foto={festa:'img/safari-rosa-capa.jpg',devocional:'img/d/curadas-1.jpg'};
  return `<label class="buscahome"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="buscaHome" type="search" placeholder="Buscar tema ou produto" autocomplete="off" enterkeyhint="search"></label>
  <div class="colhead"><h2>Coleções</h2><i></i><span class="bb">🦋</span></div>
- ${SETORES.map((st,k)=>{const temProd=(st.on||st.vit)&&(foto[st.id]||st.img);if(temProd){const img=foto[st.id]||st.img;const inv=k%2===1;return `<button class="banner${inv?' inv':''}" data-setor="${st.id}">${inv?`<img src="${img}" alt="" loading="eager">`:''}<span class="tx"><b>${esc(nomes[st.id]||st.n)}</b><span>${cta[st.id]||'Ver'} →</span></span>${inv?'':`<img src="${img}" alt="" loading="eager">`}</button>`}
+ ${SETORES.map((st,k)=>{const temProd=(st.on||st.vit||st.ban)&&(foto[st.id]||st.img);if(temProd){const img=foto[st.id]||st.img;const inv=k%2===1;return `<button class="banner${inv?' inv':''}" data-setor="${st.id}">${inv?`<img src="${img}" alt="" loading="eager">`:''}<span class="tx">${st.novo?'<i class="novo">✨ NOVO</i>':''}<b>${esc(nomes[st.id]||st.n)}</b><span>${cta[st.id]||'Ver'} →</span></span>${inv?'':`<img src="${img}" alt="" loading="eager">`}</button>`}
   if(st.id==='escola')return `<button class="linhazap" data-setor="escola" style="width:100%;font:inherit;text-align:left;cursor:pointer;background:none;border:0;border-bottom:1px solid #E7CDBE;border-radius:0"><span class="ic">${ICON[st.id]||''}</span><b>${esc(nomes[st.id]||st.n)}</b><span>Ver →</span></button>`;
   return `<a class="linhazap" href="https://wa.me/${CFG.whats}?text=${encodeURIComponent(ZAPLINHA[st.id]||('Oi! Vim pelo catálogo e quero saber de '+st.n.toLowerCase()+'.'))}"><span class="ic">${ICON[st.id]||''}</span><b>${esc(nomes[st.id]||st.n)}</b><span>WhatsApp ↗</span></a>`}).join('')}
  ${blocoFaq()}`}
