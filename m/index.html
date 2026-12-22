@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Como montar a sua caixinha</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F6E9F4;color:#2B1530;font:17px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:18px 16px 50px}
+h1{font:700 27px/1.15 Georgia,serif;color:#5B1B4A;margin:4px 0 12px;text-align:center}h1 small{display:block;font:700 14px system-ui,sans-serif;color:#C2407F;letter-spacing:.04em;margin-bottom:4px}
+video{display:block;width:100%;max-height:74vh;background:#2B1530;border-radius:20px}
+h2{font:700 21px/1.2 Georgia,serif;color:#5B1B4A;margin:28px 0 12px;text-align:center}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.g button{border:3px solid transparent;background:#fff;border-radius:18px;padding:6px 6px 10px;font:700 14.5px/1.2 inherit;font-family:inherit;color:#5B1B4A;cursor:pointer}
+.g button.on{border-color:#C2407F}.g img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:13px;display:block;margin-bottom:7px;background:#EAD5E6}
+button:focus-visible{outline:3px solid #C9A24B}p{text-align:center;margin:12px 0 0}
+</style></head><body><main>
+<h1 id="t"></h1><div id="v"></div><p id="d"></p><h2>Recebeu outra caixa? Toque nela</h2><div class="g" id="g"></div>
+</main><script>
+const V={love:'Caixa Love',canudo:'Caixa Canudo',maletinha:'Maletinha',milk:'Caixa Milk',piramide:'Caixa Pirâmide',bala:'Caixa Bala',surpresa:'Caixa Surpresa',sushi:'Caixa Sushi',sextavada:'Caixa Sextavada',nuvem:'Sacola Nuvem',vertical:'Sacola Vertical',bocap:'Sacola Boca de Palhaço',cubo:'Caixa Cubo',cenario:'Cubo Cenário'};
+const $=i=>document.getElementById(i);
+function abre(sobe){let k=location.hash.slice(1);const tem=!!V[k];
+ $('t').innerHTML=tem?'<small>COMO MONTAR</small>'+V[k]:'Como montar a sua caixinha';
+ $('v').innerHTML=tem?'<video src="../v/'+k+'.mp4" poster="../v/'+k+'.jpg" controls autoplay muted playsinline></video>':'';
+ $('d').textContent=tem?'Vai desmontada: é só dobrar nos vincos e colar.':'Toque na foto igual à sua.';
+ $('g').innerHTML=Object.entries(V).map(([c,n])=>'<button data-k="'+c+'"'+(c===k?' class="on"':'')+'><img src="../v/'+c+'.jpg" alt="" loading="lazy">'+n+'</button>').join('');
+ if(sobe)scrollTo({top:0,behavior:'smooth'})}
+$('g').onclick=e=>{const b=e.target.closest('button');if(b){location.hash=b.dataset.k}};
+addEventListener('hashchange',()=>abre(true));abre(false);
+</script></body></html>
