@@ -505,7 +505,6 @@ function telaInicio(){
   return `<div class="destaque">${ban(esc0,false,'🎒 VOLTA ÀS AULAS')}</div>
   <div class="hcarr" id="hcarr">${resto.map((st,k)=>`<div class="hsl">${ban(st,k%2===1,st.novo?'✨ NOVO':'')}</div>`).join('')}</div>
   <div class="cdots hdots">${resto.map((st,k)=>`<button data-hdot="${k}" aria-label="${esc(nomes[st.id]||st.n)}" aria-current="${k===0}"></button>`).join('')}</div>`})()}
- ${blocoParceria()}
  ${blocoFaq()}`}
 /* 22/12/2026: chamada de parceria (revenda). Vai direto para o WhatsApp; as condições são combinadas na conversa, nunca no catálogo. */
 function blocoParceria(){const t='Oi! Vim pelo catálogo e quero saber da parceria com a AZ Criativa.\n\nMeu nome:\nCidade:\nO que eu vendo hoje:\nQuantos pedidos faço por mês:\nMonto as peças ou revendo desmontado:';
