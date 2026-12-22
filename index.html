@@ -137,6 +137,7 @@ button{cursor:pointer}
 <nav class="rodape" id="rodape" aria-label="Menu"><button data-ir="inicio" data-nav="inicio"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Início</button><button data-ir="festa" data-nav="cat"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>Categorias</button><button data-sacola data-nav="sacola"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>Sacola</button><a href="https://wa.me/5511984561429?text=Oi!%20Vim%20pelo%20cat%C3%A1logo." data-nav="at"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 3.3 6.5L4 20l1.3-3.6A8 8 0 0 1 4 12z"/><circle cx="8.5" cy="12" r=".6"/><circle cx="12" cy="12" r=".6"/><circle cx="15.5" cy="12" r=".6"/></svg>Atendimento</a></nav>
 
 <style>
+.parc{display:block;margin:28px 0 0;padding:20px 18px;border-radius:20px;background:var(--plum);color:#fff;text-decoration:none}.parc small{display:block;font-size:13.5px;opacity:.88}.parc b{display:block;font-size:20px;line-height:1.25;margin:4px 0 14px;text-wrap:balance}.parc span{display:inline-block;background:#fff;color:var(--plum);font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px}
 .hero{background:#FFD9EA;color:var(--plum);padding:28px 0 34px;position:relative;overflow:hidden}
 :root[data-theme=dark] .hero,.hero{background:linear-gradient(120deg,#FFD9EA,#F1E1FF 60%,#FFF1D6)}
 .hero h1{color:#7A1E5C;font-size:clamp(32px,7vw,50px)}
@@ -504,7 +505,11 @@ function telaInicio(){
   return `<div class="destaque">${ban(esc0,false,'🎒 VOLTA ÀS AULAS')}</div>
   <div class="hcarr" id="hcarr">${resto.map((st,k)=>`<div class="hsl">${ban(st,k%2===1,st.novo?'✨ NOVO':'')}</div>`).join('')}</div>
   <div class="cdots hdots">${resto.map((st,k)=>`<button data-hdot="${k}" aria-label="${esc(nomes[st.id]||st.n)}" aria-current="${k===0}"></button>`).join('')}</div>`})()}
+ ${blocoParceria()}
  ${blocoFaq()}`}
+/* 22/12/2026: chamada de parceria (revenda). Vai direto para o WhatsApp; as condições são combinadas na conversa, nunca no catálogo. */
+function blocoParceria(){const t='Oi! Vim pelo catálogo e quero saber da parceria com a AZ Criativa.\n\nMeu nome:\nCidade:\nO que eu vendo hoje:\nQuantos pedidos faço por mês:\nMonto as peças ou revendo desmontado:';
+ return `<a class="parc" id="parceria" href="https://wa.me/${CFG.whats}?text=${encodeURIComponent(t)}"><small>Para quem revende festas e personalizados</small><b>Gostou do nosso trabalho? Vamos fazer uma parceria?</b><span>Conversar no WhatsApp →</span></a>`}
 
 const CAMP={
  festa:{n:'Mascotinho Festa',c:'A0001',alt:['O tema da festa sou eu! Você escolhe a roupa ou fantasia. Seu filho vira o personagem da festa.','Estilo 01 · 3D Cartoon Premium','Estilo 02 · Cartoon Cute 2D','Estilo 03 · Chibi Aquarela Kawaii','O que você recebe: mascotinho na papelaria contratada e um PNG para uso pessoal. Use em camisetas, canecas ou topos de bolo.','A festa tem a cara dele! Combinamos as cores e a arte da papelaria com o jeitinho do seu filho. + R$ 29,90'],
